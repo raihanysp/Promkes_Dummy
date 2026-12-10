@@ -48,7 +48,7 @@ if (document.getElementById('loginForm')) {
           displayName: auth.displayName || username,
           loginAt: Date.now()
         }));
-        window.location.href = 'admin.html';
+        window.location.replace('admin.html');
       } else {
         errEl.textContent = 'Username atau password salah.';
         errEl.hidden = false;
@@ -71,22 +71,26 @@ if (document.getElementById('leafletTableBody')) {
     catch { return null; }
   })();
 
-  if (!session || (Date.now() - session.loginAt > SESSION_TIMEOUT_MS)) {
-    localStorage.removeItem(SESSION_KEY);
-    window.location.href = 'admin-login.html';
-  } else {
-    document.getElementById('adminName').textContent = session.displayName;
+  const isAdminPage = window.location.pathname.includes('admin.html');
+  
+  if (isAdminPage) {
+    if (!session || (Date.now() - session.loginAt > SESSION_TIMEOUT_MS)) {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.replace('/admin-login.html');
+    } else {
+      document.getElementById('adminName').textContent = session.displayName;
+    }
   }
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
     if (confirm('Keluar dari dashboard?')) {
       localStorage.removeItem(SESSION_KEY);
-      window.location.href = 'admin-login.html';
+      window.location.replace('/admin-login.html');
     }
   });
 
   // --- State ---
-  let allLeaflets = [];       // gabungan dari leaflets.json + override localStorage
+  let allLeaflets = [];
   let currentRoom = 'maternal';
 
   const ROOM_MAP = {
@@ -111,15 +115,26 @@ if (document.getElementById('leafletTableBody')) {
   }
 
   async function loadAllLeaflets() {
-    const res = await fetch('leaflets.json', { cache: 'no-store' });
-    const base = res.ok ? await res.json() : [];
-    base.forEach((x, i) => {
-      x.id = 'base-' + i;
-      x.code = String(i + 1).padStart(2, '0');
-      x._source = 'base';
-    });
-    const override = loadOverride().map(x => ({ ...x, _source: 'override' }));
-    allLeaflets = [...base, ...override];
+    try {
+      const res = await fetch('/leaflets.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Gagal mengambil data leaflets.json');
+      
+      const base = await res.json();
+      base.forEach((x, i) => {
+        x.id = 'base-' + i;
+        x.code = String(i + 1).padStart(2, '0');
+        x._source = 'base';
+      });
+      const override = loadOverride().map(x => ({ ...x, _source: 'override' }));
+      allLeaflets = [...base, ...override];
+      
+    } catch (error) {
+      console.error(error);
+      const tbody = document.getElementById('leafletTableBody');
+      if(tbody) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="5" style="color:red; padding: 30px; text-align:center;">Gagal memuat data: ${error.message}<br><br>Pastikan file <b>leaflets.json</b> sudah di-upload ke Vercel dan tidak ada masalah jaringan.</td></tr>`;
+      }
+    }
   }
 
   // --- Render tabel ---
@@ -164,8 +179,8 @@ if (document.getElementById('leafletTableBody')) {
   // --- Form modal ---
   const modal = document.getElementById('formModal');
   const form = document.getElementById('leafletForm');
-  let pendingPdfData = null;
-  let pendingThumbData = null;
+  let pendingPdfData = null; // Menyimpan { name, base64 }
+  let pendingThumbData = null; // Menyimpan base64 gambar
 
   function openForm(id = null) {
     form.reset();
@@ -185,6 +200,11 @@ if (document.getElementById('leafletTableBody')) {
         document.getElementById('fDescription').value = x.description;
         document.getElementById('fRoom').value = getRoomOf(x);
         document.getElementById('fPages').value = x.pages || 1;
+        
+        // Tampilkan nama file lama jika ada
+        if (x.file) document.getElementById('pdfPreview').textContent = `File lama: ${x.file}`;
+        if (x.thumb && x.thumb.startsWith('data:')) document.getElementById('thumbPreview').textContent = `Gambar lama: (Base64)`;
+        else if (x.thumb) document.getElementById('thumbPreview').textContent = `Gambar lama: ${x.thumb}`;
       }
     }
     modal.hidden = false;
@@ -196,25 +216,41 @@ if (document.getElementById('leafletTableBody')) {
   document.getElementById('cancelFormBtn').addEventListener('click', closeForm);
   modal.addEventListener('click', e => { if (e.target.dataset.close === 'true') closeForm(); });
 
-  // Preview file
+  // Preview & Convert File ke Base64
   document.getElementById('fPdf').addEventListener('change', async e => {
     const file = e.target.files[0];
     if (!file) { pendingPdfData = null; return; }
-    document.getElementById('pdfPreview').textContent = `Dipilih: ${file.name} (${(file.size/1024).toFixed(0)} KB)`;
-    pendingPdfData = await fileToDataURL(file);
-    pendingPdfData = { name: file.name, data: pendingPdfData };
+    
+    document.getElementById('pdfPreview').textContent = `Memproses: ${file.name} (${(file.size/1024).toFixed(0)} KB)...`;
+    const base64 = await fileToDataURL(file);
+    
+    pendingPdfData = { 
+      name: file.name, 
+      data: base64 
+    };
+    document.getElementById('pdfPreview').textContent = `Siap disimpan: ${file.name}`;
   });
+
   document.getElementById('fThumb').addEventListener('change', async e => {
     const file = e.target.files[0];
     if (!file) { pendingThumbData = null; return; }
-    document.getElementById('thumbPreview').textContent = `Dipilih: ${file.name}`;
+    
+    document.getElementById('thumbPreview').textContent = `Memproses: ${file.name}...`;
     pendingThumbData = await fileToDataURL(file);
+    document.getElementById('thumbPreview').textContent = `Siap disimpan: ${file.name}`;
   });
 
-  // Submit
+  // Submit Form
   form.addEventListener('submit', e => {
     e.preventDefault();
     const id = document.getElementById('editId').value;
+    const oldData = id ? allLeaflets.find(l=>l.id===id) : null;
+
+    // Tentukan path file
+    const pdfPath = pendingPdfData ? pendingPdfData.data : (oldData ? oldData.pdf : '');
+    const pdfFileName = pendingPdfData ? pendingPdfData.name : (oldData ? oldData.file : '');
+    const thumbPath = pendingThumbData ? pendingThumbData : (oldData ? oldData.thumb : '');
+
     const entry = {
       id: id || 'ov-' + Date.now(),
       title: document.getElementById('fTitle').value.trim(),
@@ -222,9 +258,9 @@ if (document.getElementById('leafletTableBody')) {
       description: document.getElementById('fDescription').value.trim(),
       room: document.getElementById('fRoom').value,
       pages: Number(document.getElementById('fPages').value) || 1,
-      file: pendingPdfData ? pendingPdfData.name : (id ? allLeaflets.find(l=>l.id===id)?.file : ''),
-      pdf: pendingPdfData ? pendingPdfData.data : (id ? allLeaflets.find(l=>l.id===id)?.pdf : ''),
-      thumb: pendingThumbData || (id ? allLeaflets.find(l=>l.id===id)?.thumb : ''),
+      file: pdfFileName,
+      pdf: pdfPath,
+      thumb: thumbPath,
       _source: 'override'
     };
 
@@ -232,17 +268,22 @@ if (document.getElementById('leafletTableBody')) {
     if (id) {
       const idx = override.findIndex(x => x.id === id);
       if (idx >= 0) override[idx] = entry;
-      else override.push(entry); // edit entri base -> jadikan override
+      else override.push(entry);
     } else {
       override.push(entry);
     }
-    saveOverride(override);
-    closeForm();
-    loadAllLeaflets().then(renderTable);
-    alert('Leaflet tersimpan. Buka halaman ruang di website untuk melihat hasilnya.');
+    
+    try {
+      saveOverride(override);
+      closeForm();
+      loadAllLeaflets().then(renderTable);
+      alert('Leaflet berhasil disimpan ke Browser (localStorage).\n\nCatatan: Jika Anda ingin file fisiknya ada di folder /assets/, silakan upload manual ke GitHub.');
+    } catch (err) {
+      alert('Gagal menyimpan! Kemungkinan memori localStorage penuh karena file terlalu besar (Batas maksimal sekitar 5MB).');
+    }
   });
 
-  // Delete
+  // Hapus Leaflet
   function deleteLeaflet(id) {
     if (!confirm('Hapus leaflet ini?')) return;
     const override = loadOverride();
@@ -251,7 +292,6 @@ if (document.getElementById('leafletTableBody')) {
       override.splice(idx, 1);
       saveOverride(override);
     } else {
-      // hapus entri base -> tandai sebagai "deleted" di override
       override.push({ id, _deleted: true });
       saveOverride(override);
     }
