@@ -70,8 +70,27 @@ const roomIds = {
   maternal: new Set(["05","13","14","15","16","17","18","19","20"]),
   general: new Set(["01","02","03","04","06","07","08","09","10","11","12"])
 };
-leaflets = LEAFLET_DATA
-  .map((x,i)=>({...x,id:String(i+1),code:String(i+1).padStart(2,"0")}))
-  .filter(x => !roomId || (roomIds[roomId] && roomIds[roomId].has(x.code)));
+// leaflets = LEAFLET_DATA
+//   .map((x,i)=>({...x,id:String(i+1),code:String(i+1).padStart(2,"0")}))
+//   .filter(x => !roomId || (roomIds[roomId] && roomIds[roomId].has(x.code)));
+// 1. Ambil data dari JSON utama
+let baseLeaflets = LEAFLET_DATA.map((x, i) => ({ ...x, id: 'base-' + i, code: String(i + 1).padStart(2, "0"), _source: 'base' }));
+
+// 2. Ambil data dari Upload Admin (localStorage)
+let overrideLeaflets = [];
+try {
+  const ov = JSON.parse(localStorage.getItem('pkrs_leaflets_override') || '[]');
+  overrideLeaflets = ov.filter(x => !x._deleted && x._source === 'override');
+} catch(e) {}
+
+// 3. Gabungkan
+let allMerged = [...baseLeaflets, ...overrideLeaflets];
+
+// 4. Filter berdasarkan ruang (maternal / general)
+leaflets = allMerged.filter(x => {
+  if (!roomId) return true;
+  if (x.room) return x.room === roomId; // Jika dari admin, cek property room
+  return roomIds[roomId] && roomIds[roomId].has(x.code); // Jika dari JSON, cek kode
+});
 makeFilters();
 render();
