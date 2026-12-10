@@ -1,0 +1,13 @@
+PANDUAN PUBLIKASI WEBSITE PKRS
+
+1. Ekstrak file ZIP website.
+2. Pastikan index.html berada di folder utama radjak-pkrs-web.
+3. Unggah folder radjak-pkrs-web ke layanan hosting website statis.
+4. Pastikan seluruh folder assets dan file app.js serta styles.css ikut terunggah.
+5. Buka domain website dan uji dua menu:
+   - Ruang Maternal
+   - Ruang Rawat Inap Umum
+6. Uji pencarian leaflet, filter kategori, pratinjau PDF, dan tombol unduh.
+
+Halaman awal website adalah index.html.
+Jangan mengunggah hanya file index.html; seluruh folder aset wajib ikut diunggah.

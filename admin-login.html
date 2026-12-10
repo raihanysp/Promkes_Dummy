@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Admin | PKRS Radjak Hospital</title>
+  <link rel="icon" href="assets/logo-pkrs.jpg">
+  <link rel="stylesheet" href="./assets/font/css2.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <div class="admin-brand">
+        <img src="assets/logo-pkrs.jpg" alt="Logo PKRS">
+        <div><strong>Dashboard Admin</strong><small id="adminName">Administrator</small></div>
+      </div>
+      <div class="admin-actions">
+        <a href="index.html" class="btn-ghost" target="_blank">Lihat Website ↗</a>
+        <button id="logoutBtn" class="btn-danger-ghost">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div class="admin-heading">
+      <div>
+        <span class="eyebrow">MANAJEMEN KONTEN</span>
+        <h1>Kelola Leaflet Edukasi</h1>
+        <p>Tambah, edit, atau hapus leaflet. Perubahan tersimpan di browser (localStorage).</p>
+      </div>
+      <button class="btn-primary" id="openFormBtn">+ Tambah Leaflet</button>
+    </div>
+
+    <!-- TAB RUANG -->
+    <div class="room-tabs" id="roomTabs">
+      <button class="room-tab active" data-room="maternal">Ruang Maternal</button>
+      <button class="room-tab" data-room="general">Ruang Rawat Inap Umum</button>
+    </div>
+
+    <!-- TABEL LEAFLET -->
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Cover</th>
+            <th>Judul</th>
+            <th>Kategori</th>
+            <th>Halaman</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="leafletTableBody">
+          <tr><td colspan="5" class="loading-cell">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FORM MODAL -->
+    <div class="admin-modal" id="formModal" hidden>
+      <div class="admin-modal-backdrop" data-close="true"></div>
+      <div class="admin-modal-panel">
+        <div class="admin-modal-header">
+          <h2 id="formTitle">Tambah Leaflet Baru</h2>
+          <button class="modal-close" id="closeFormBtn">×</button>
+        </div>
+        <form id="leafletForm" class="admin-form">
+          <input type="hidden" id="editId">
+
+          <label class="field">
+            <span>Judul Leaflet *</span>
+            <input type="text" id="fTitle" required placeholder="Contoh: Hipertensi">
+          </label>
+
+          <label class="field">
+            <span>Kategori *</span>
+            <input type="text" id="fCategory" required placeholder="Contoh: Penyakit Tidak Menular">
+          </label>
+
+          <label class="field">
+            <span>Deskripsi Singkat *</span>
+            <textarea id="fDescription" required rows="3" placeholder="Deskripsi edukasi..."></textarea>
+          </label>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Ruang Tujuan *</span>
+              <select id="fRoom" required>
+                <option value="maternal">Ruang Maternal</option>
+                <option value="general">Ruang Rawat Inap Umum</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Jumlah Halaman</span>
+              <input type="number" id="fPages" min="1" value="2">
+            </label>
+          </div>
+
+          <div class="upload-zone">
+            <span class="upload-label">File PDF Leaflet</span>
+            <input type="file" id="fPdf" accept="application/pdf">
+            <div class="upload-preview" id="pdfPreview">Belum ada file dipilih</div>
+          </div>
+
+          <div class="upload-zone">
+            <span class="upload-label">Gambar Cover (JPG/PNG)</span>
+            <input type="file" id="fThumb" accept="image/*">
+            <div class="upload-preview" id="thumbPreview">Belum ada gambar dipilih</div>
+          </div>
+
+          <div class="form-info">
+            <strong>Mode penyimpanan:</strong> File disimpan sebagai <em>base64</em> di browser (localStorage). Untuk produksi, upload file ke folder <code>assets/</code> hosting lalu isi path manual.
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-ghost" id="cancelFormBtn">Batal</button>
+            <button type="submit" class="btn-primary">Simpan Leaflet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

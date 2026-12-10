@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b83">
+  <meta name="description" content="Media edukasi kesehatan PKRS Radjak Hospital Cileungsi. Pilih Ruang Maternal atau Ruang Rawat Inap Umum.">
+  <title>PKRS Radjak Hospital Cileungsi | Pilih Ruang Edukasi</title>
+  <link rel="icon" href="assets/logo-pkrs.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"><div class="container topinner"><span>RADJAK HOSPITAL CILEUNGSI</span><span class="topright"><span class="pulse-dot"></span> Media Edukasi Kesehatan</span></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Beranda PKRS Radjak Hospital">
+        <img src="assets/logo-pkrs.jpg" alt="Logo PKRS">
+        <span class="brand-copy"><strong>PROMOSI KESEHATAN</strong><small>RS dr. Abdul Radjak Cileungsi</small></span>
+      </a>
+      <nav class="nav home-nav">
+        <a class="active" href="index.html">Beranda</a>
+        <a href="#pilih-ruang">Pilih Ruang</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero container" aria-label="Radjak Hospital">
+      <img src="assets/radjak-banner.webp" alt="Radjak Hospital Cileungsi — Promosi Kesehatan Rumah Sakit" class="hero-banner">
+    </section>
+
+    <section class="intro-section home-intro">
+      <div class="container intro-grid">
+        <div class="intro-mark"><img src="assets/logo-pkrs.jpg" alt="Logo PKRS"></div>
+        <div class="intro-copy">
+          <span class="eyebrow">MEDIA EDUKASI KESEHATAN</span>
+          <h1>Promosi Kesehatan<br><em>Radjak Hospital Cileungsi</em></h1>
+          <p>Selamat datang di media edukasi kesehatan Radjak Hospital Cileungsi. Pilih ruang perawatan untuk menemukan materi dan leaflet kesehatan yang sesuai.</p>
+          <p class="intro-hint">Silakan pilih salah satu ruang di bawah ini.</p>
+        </div>
+        <div class="intro-decoration" aria-hidden="true"><span>+</span><span>✚</span><span>+</span></div>
+      </div>
+    </section>
+
+    <section class="room-section" id="pilih-ruang">
+      <div class="container">
+        <div class="section-heading room-heading">
+          <div><span class="eyebrow">PILIH RUANG EDUKASI</span><h2>Jelajahi Materi Kesehatan</h2><p>Pilih menu sesuai ruang perawatan yang ingin Anda kunjungi.</p></div>
+        </div>
+        <div class="room-grid">
+          <a class="room-card maternal-card" href="ruang-maternal.html">
+            <div class="room-icon" aria-hidden="true">♡</div>
+            <div class="room-card-copy">
+              <span class="room-kicker">MENU EDUKASI</span>
+              <h3>Ruang Maternal</h3>
+              <p>Informasi kesehatan seputar kehamilan, persalinan, masa nifas, menyusui, dan kesehatan bayi.</p>
+              <span class="room-link">Masuk ke Ruang Maternal <b>→</b></span>
+            </div>
+            <span class="room-number">01</span>
+          </a>
+          <a class="room-card inpatient-card" href="ruang-rawat-inap.html">
+            <div class="room-icon" aria-hidden="true">✚</div>
+            <div class="room-card-copy">
+              <span class="room-kicker">MENU EDUKASI</span>
+              <h3>Ruang Rawat Inap Umum</h3>
+              <p>Informasi kesehatan umum, pencegahan infeksi, penyakit, dan perawatan selama menjalani rawat inap.</p>
+              <span class="room-link">Masuk ke Ruang Rawat Inap Umum <b>→</b></span>
+            </div>
+            <span class="room-number">02</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="callout-section">
+      <div class="container callout"><div class="callout-icon">✚</div><div><span class="eyebrow">SEHAT DIMULAI DARI INFORMASI</span><h2>Kenali kesehatannya, mulai langkah pencegahannya.</h2><p>Materi edukasi ini dapat digunakan sebagai sumber informasi awal. Untuk diagnosis dan penanganan, konsultasikan kondisi kesehatan kepada tenaga medis.</p></div></div>
+    </section>
+  </main>
+
+  <footer id="kontak">
+    <div class="container footer-main">
+      <div class="footer-brand"><img src="assets/logo-pkrs.jpg" alt="Logo PKRS"><div><strong>RADJAK HOSPITAL</strong><span>Promosi Kesehatan Rumah Sakit</span></div></div>
+      <div class="footer-note"><strong>RS Dr. Abdul Radjak Cileungsi</strong><p>Jl. Raya Narogong KM. 16, Limusnunggal, Cileungsi, Bogor, Jawa Barat 16820</p><p>Telepon: +62 21 823 5052 · Fax: +62 21 842 91331</p><p>Email: info@radjakhospitalcileungsi.com</p></div>
+    </div>
+    <div class="footer-bottom"><div class="container"><div>© <span id="year"></span> Radjak Hospital Cileungsi · Promosi Kesehatan Rumah Sakit</div><div class="academic-credit">Universitas Mohammad Husni Thamrin (UMHT) · Program Profesi Ners · 2026</div></div></div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

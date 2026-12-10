@@ -1,35 +1,14 @@
-RADJAK HOSPITAL CILEUNGSI — PROMOSI KESEHATAN RUMAH SAKIT
+WEBSITE PKRS RADJAK HOSPITAL CILEUNGSI
 
-CARA MEMBUKA WEBSITE
-1. Ekstrak file ZIP terlebih dahulu.
-2. Buka folder radjak-pkrs-web.
-3. Klik dua kali index.html untuk membuka di browser.
-4. Pilih menu Leaflet atau gulir ke katalog Leaflet Kesehatan.
-5. Gunakan pencarian atau filter kategori.
-6. Klik Baca Leaflet untuk membaca PDF, atau ikon unduh untuk menyimpan PDF.
+Struktur website:
+- index.html: halaman beranda dengan dua pilihan menu.
+- ruang-maternal.html: katalog leaflet edukasi Ruang Maternal.
+- ruang-rawat-inap.html: katalog leaflet edukasi Ruang Rawat Inap Umum.
+- app.js dan styles.css: fungsi pencarian, filter kategori, pembaca PDF, dan tampilan website.
+- assets/: logo, banner, gambar sampul, serta 20 file leaflet PDF.
 
-ISI WEBSITE
-- Sampul Promosi Kesehatan RS Dr. Abdul Radjak Cileungsi.
-- Logo PKRS yang diberikan.
-- Katalog 20 leaflet dari dua folder Google Drive yang diberikan.
-- Gambar sampul otomatis dari halaman pertama setiap PDF.
-- Pencarian, filter kategori, pratinjau PDF, dan unduh PDF.
-- Layout responsif untuk desktop dan ponsel.
+Pengelompokan awal leaflet:
+Ruang Maternal: leaflet nomor 05 dan 13 sampai 20.
+Ruang Rawat Inap Umum: leaflet nomor 01 sampai 04 dan 06 sampai 12.
 
-PENTING
-- Jangan membuka index.html dari dalam arsip ZIP.
-- Pertahankan struktur folder assets saat memindahkan atau mengunggah website.
-- Data katalog tertanam pada app.js agar dapat berjalan secara lokal tanpa server.
-- Untuk publikasi internet, unggah seluruh isi folder radjak-pkrs-web ke hosting.
-
-Lihat PANDUAN_PUBLIKASI.txt untuk langkah menerbitkan website ke internet melalui Netlify.
-
-HEADER TERBARU
-- Logo PKRS kecil berada di kiri.
-- Di sebelahnya tertulis PROMOSI KESEHATAN.
-- Subjudul: RS dr. Abdul Radjak Cileungsi.
-
-KETERANGAN AKADEMIK PADA FOOTER
-- Universitas Mohammad Husni Thamrin (UMHT)
-- Program Profesi Ners
-- Tahun 2026
+Catatan: pengelompokan leaflet dibuat berdasarkan topik/judul materi dan dapat disesuaikan kembali dengan pembagian resmi rumah sakit.
