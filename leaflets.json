@@ -1,0 +1,182 @@
+[
+  {
+    "title": "ISPA",
+    "file": "Ispa.pdf",
+    "category": "Pernapasan",
+    "description": "Informasi edukasi mengenai infeksi saluran pernapasan akut.",
+    "pdf": "assets/leaflets/01-ispa.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/01-cover.jpg"
+  },
+  {
+    "title": "Cara Penggunaan Obat Inhaler",
+    "file": "Cara Penggunaan Obat Inhaler.pdf",
+    "category": "Pernapasan",
+    "description": "Panduan penggunaan inhaler sesuai materi leaflet.",
+    "pdf": "assets/leaflets/02-cara-penggunaan-obat-inhaler.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/02-cover.jpg"
+  },
+  {
+    "title": "Tuberculosis (TB)",
+    "file": "Tuberculosis.pdf",
+    "category": "Infeksi",
+    "description": "Materi edukasi mengenai tuberkulosis.",
+    "pdf": "assets/leaflets/03-tuberculosis-tb.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/03-cover.jpg"
+  },
+  {
+    "title": "Cara Memakai Masker yang Benar",
+    "file": "Cara Memakai Masker Yang Benar.pdf",
+    "category": "Pencegahan Infeksi",
+    "description": "Panduan penggunaan masker yang benar.",
+    "pdf": "assets/leaflets/04-cara-memakai-masker-yang-benar.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/04-cover.jpg"
+  },
+  {
+    "title": "Perawatan Setelah Operasi Caesar",
+    "file": "LEAFLET PERAWATAN SETELAH OPERASI CAESAR.pdf",
+    "category": "Perawatan",
+    "description": "Materi edukasi perawatan setelah operasi caesar.",
+    "pdf": "assets/leaflets/05-perawatan-pasca-operasi-sesar.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/05-cover.jpg"
+  },
+  {
+    "title": "Infeksi Saluran Kemih (ISK)",
+    "file": "Leaflet ISK.pdf",
+    "category": "Infeksi",
+    "description": "Informasi edukasi mengenai infeksi saluran kemih.",
+    "pdf": "assets/leaflets/06-infeksi-saluran-kemih-isk.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/06-cover.jpg"
+  },
+  {
+    "title": "Etika Batuk dan Bersin",
+    "file": "Etika Batuk dan Bersin.pdf",
+    "category": "Pencegahan Infeksi",
+    "description": "Edukasi etika batuk dan bersin untuk mencegah penularan.",
+    "pdf": "assets/leaflets/07-etika-batuk-dan-bersin.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/07-cover.jpg"
+  },
+  {
+    "title": "Pentingnya Cuci Tangan",
+    "file": "Pentingnya Cuci Tangan.pdf",
+    "category": "Pencegahan Infeksi",
+    "description": "Edukasi kebersihan tangan.",
+    "pdf": "assets/leaflets/08-pentingnya-cuci-tangan.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/08-cover.jpg"
+  },
+  {
+    "title": "Hipertensi",
+    "file": "Hipertensi.pdf",
+    "category": "Penyakit Tidak Menular",
+    "description": "Informasi edukasi mengenai tekanan darah tinggi.",
+    "pdf": "assets/leaflets/09-hipertensi.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/09-cover.jpg"
+  },
+  {
+    "title": "Manajemen Nyeri pada Pasien di Rumah Sakit",
+    "file": "Manajemen Nyeri Pada Pasien di Rumah Sakit.pdf",
+    "category": "Perawatan",
+    "description": "Materi edukasi tentang manajemen nyeri di rumah sakit.",
+    "pdf": "assets/leaflets/10-manajemen-nyeri-pada-pasien-di-rumah-sakit.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/10-cover.jpg"
+  },
+  {
+    "title": "Dispepsia",
+    "file": "Dispepsia.pdf",
+    "category": "Pencernaan",
+    "description": "Informasi edukasi mengenai dispepsia.",
+    "pdf": "assets/leaflets/11-dispepsia.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/11-cover.jpg"
+  },
+  {
+    "title": "Gastroenteritis",
+    "file": "Gastroenteritis.pdf",
+    "category": "Pencernaan",
+    "description": "Informasi edukasi mengenai gastroenteritis.",
+    "pdf": "assets/leaflets/12-gastroenteritis.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/12-cover.jpg"
+  },
+  {
+    "title": "Teknik Menyusui Yang Benar",
+    "file": "Teknik Menyusui Yang Benar.pdf",
+    "category": "ASI & Menyusui",
+    "description": "Materi edukasi mengenai teknik menyusui yang benar.",
+    "pdf": "assets/leaflets/13-teknik-menyusui-yang-benar.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/13-cover.jpg"
+  },
+  {
+    "title": "Sulosio Plasenta",
+    "file": "Sulosio Plasenta.pdf",
+    "category": "Kehamilan & Persalinan",
+    "description": "Materi edukasi mengenai sulosio plasenta.",
+    "pdf": "assets/leaflets/14-sulosio-plasenta.pdf",
+    "pages": 1,
+    "thumb": "assets/thumbnails/14-cover.jpg"
+  },
+  {
+    "title": "KB Pasca Persalinan",
+    "file": "KB Pasca Persalinan.pdf",
+    "category": "Keluarga Berencana",
+    "description": "Materi edukasi mengenai keluarga berencana setelah persalinan.",
+    "pdf": "assets/leaflets/15-kb-pasca-persalinan.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/15-cover.jpg"
+  },
+  {
+    "title": "KB IUD",
+    "file": "KB IUD.pdf",
+    "category": "Keluarga Berencana",
+    "description": "Materi edukasi mengenai metode kontrasepsi IUD.",
+    "pdf": "assets/leaflets/16-kb-iud.pdf",
+    "pages": 1,
+    "thumb": "assets/thumbnails/16-cover.jpg"
+  },
+  {
+    "title": "Hemorgrafk Post Partum",
+    "file": "Hemorgrafk Post Partum.pdf",
+    "category": "Kehamilan & Persalinan",
+    "description": "Materi edukasi mengenai hemorgrafk post partum.",
+    "pdf": "assets/leaflets/17-hemorgrafk-post-partum.pdf",
+    "pages": 1,
+    "thumb": "assets/thumbnails/17-cover.jpg"
+  },
+  {
+    "title": "Bay Kuning",
+    "file": "Bay Kuning.pdf",
+    "category": "Kesehatan Bayi",
+    "description": "Materi edukasi mengenai kondisi bayi kuning.",
+    "pdf": "assets/leaflets/18-bay-kuning.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/18-cover.jpg"
+  },
+  {
+    "title": "ASI",
+    "file": "ASI.pdf",
+    "category": "ASI & Menyusui",
+    "description": "Materi edukasi mengenai ASI.",
+    "pdf": "assets/leaflets/19-asi.pdf",
+    "pages": 2,
+    "thumb": "assets/thumbnails/19-cover.jpg"
+  },
+  {
+    "title": "Abortus dan Jenis-jenisnya",
+    "file": "Abortus dan Jenis-jenisnya.pdf",
+    "category": "Kehamilan & Persalinan",
+    "description": "Materi edukasi mengenai abortus dan jenis-jenisnya.",
+    "pdf": "assets/leaflets/20-abortus-dan-jenis-jenisnya.pdf",
+    "pages": 1,
+    "thumb": "assets/thumbnails/20-cover.jpg"
+  }
+]
