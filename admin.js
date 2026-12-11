@@ -333,7 +333,6 @@ if (document.getElementById('leafletTableBody')) {
     }
   });
 
-  // --- Hapus Leaflet ---
     // --- Hapus Leaflet ---
   async function deleteLeaflet(id) {
     if (!confirm('Hapus leaflet ini secara permanen?')) return;
@@ -342,23 +341,42 @@ if (document.getElementById('leafletTableBody')) {
     const leafletToDelete = allLeaflets.find(x => x.id === id);
     if (!leafletToDelete) return;
 
-    // Jika data berasal dari JSON (bukan uploadan baru di localStorage), hapus di GitHub
-    if (leafletToDelete._source === 'base' || !id.startsWith('ov-')) {
+    // Jika data ini memiliki link file di Vercel Blob (berawalan https://)
+    if (leafletToDelete._source === 'base' || leafletToDelete.pdf.startsWith('https://')) {
       try {
         const delRes = await fetch('/api/delete-data', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ title: leafletToDelete.title })
+          body: JSON.stringify({ 
+            title: leafletToDelete.title,
+            pdfUrl: leafletToDelete.pdf,   // <--- Tambahkan ini
+            thumbUrl: leafletToDelete.thumb // <--- Tambahkan ini agar gambar cover juga terhapus
+          })
         });
         
         if (!delRes.ok) {
-          alert('Gagal menghapus di server. Coba beberapa saat lagi.');
+          alert('Gagal menghapus file di server. Coba beberapa saat lagi.');
         }
       } catch (err) {
-        console.error("Error hapus GitHub:", err);
+        console.error("Error hapus GitHub/Blob:", err);
       }
     }
 
+    // Sembunyikan dari tampilan browser (localStorage)
+    const override = loadOverride();
+    const idx = override.findIndex(x => x.id === id);
+    if (idx >= 0) { 
+      override.splice(idx, 1); 
+      saveOverride(override); 
+    } else { 
+      override.push({ id, _deleted: true }); 
+      saveOverride(override); 
+    }
+    
+    // Muat ulang tabel
+    loadAllLeaflets().then(renderTable);
+    alert('Leaflet berhasil dihapus. Tunggu 1-2 menit agar perubahan terlihat di website publik.');
+  }
     // Sembunyikan dari tampilan browser (localStorage)
     const override = loadOverride();
     const idx = override.findIndex(x => x.id === id);
