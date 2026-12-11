@@ -303,10 +303,13 @@
 // }
 
 
+
+
+
 /* =========================================================
    IMPORT VERCEL BLOB CLIENT (Menggunakan ESM CDN)
    ========================================================= */
-import { upload } from 'https://esm.sh/@vercel/blob/client';
+import { upload } from 'https://esm.sh/@vercel/blob@latest/client';
 
 /* =========================================================
    KONFIGURASI
