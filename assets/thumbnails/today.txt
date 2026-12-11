@@ -1,0 +1,276 @@
+
+
+
+
+
+#include <WiFi.h>
+#include <esp_http_server.h>
+#include <esp_camera.h>
+#include <esp_timer.h>
+#include <img_converters.h>
+#include <fb_gfx.h>
+#include <soc/soc.h>
+#include <soc/rtc_cntl_reg.h>
+
+//============================== Configuration Constants ==============================
+// Camera Pins (AI Thinker Model)
+#define PWDN_GPIO_NUM     32
+#define RESET_GPIO_NUM    -1
+#define XCLK_GPIO_NUM      0
+#define SIOD_GPIO_NUM     26
+#define SIOC_GPIO_NUM     27
+#define Y9_GPIO_NUM       35
+#define Y8_GPIO_NUM       34
+#define Y7_GPIO_NUM       39
+#define Y6_GPIO_NUM       36
+#define Y5_GPIO_NUM       21
+#define Y4_GPIO_NUM       19
+#define Y3_GPIO_NUM       18
+#define Y2_GPIO_NUM        5
+#define VSYNC_GPIO_NUM    25
+#define HREF_GPIO_NUM     23
+#define PCLK_GPIO_NUM     22
+#define FLASH_LED_PIN      4
+
+// Network Credentials
+const char* SSID = "REPLACE_WITH_YOUR_SSID";
+const char* PASSWORD = "REPLACE_WITH_YOUR_PASSWORD";
+
+// Server Configuration
+const String SERVER_NAME = "192.168.1.8:8080";  // Replace with your server IP
+const String SERVER_PATH = "/ujiCoba/upload_img.php";
+const int SERVER_PORT = 80;
+const int UPLOAD_INTERVAL = 20000;  // 20 seconds
+
+// Camera Settings
+const framesize_t FRAME_SIZE = FRAMESIZE_SXGA;
+const int JPEG_QUALITY = 10;
+
+//============================== Global Variables ==============================
+httpd_handle_t stream_server = NULL;
+httpd_handle_t camera_server = NULL;
+WiFiClient client;
+unsigned long previousMillis = 0;
+
+//============================== Function Prototypes ==============================
+void setup_camera();
+void setup_wifi();
+void start_webserver();
+void send_photo_to_server();
+String get_content_type(httpd_req_t *req);
+esp_err_t stream_handler(httpd_req_t *req);
+esp_err_t capture_handler(httpd_req_t *req);
+
+//============================== Camera Initialization ==============================
+void setup_camera() {
+  WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);  // Disable brownout detector
+
+  camera_config_t config = {
+    .pin_pwdn = PWDN_GPIO_NUM,
+    .pin_reset = RESET_GPIO_NUM,
+    .pin_xclk = XCLK_GPIO_NUM,
+    .pin_sscb_sda = SIOD_GPIO_NUM,
+    .pin_sscb_scl = SIOC_GPIO_NUM,
+    .pin_d7 = Y9_GPIO_NUM,
+    .pin_d6 = Y8_GPIO_NUM,
+    .pin_d5 = Y7_GPIO_NUM,
+    .pin_d4 = Y6_GPIO_NUM,
+    .pin_d3 = Y5_GPIO_NUM,
+    .pin_d2 = Y4_GPIO_NUM,
+    .pin_d1 = Y3_GPIO_NUM,
+    .pin_d0 = Y2_GPIO_NUM,
+    .pin_vsync = VSYNC_GPIO_NUM,
+    .pin_href = HREF_GPIO_NUM,
+    .pin_pclk = PCLK_GPIO_NUM,
+    .xclk_freq_hz = 20000000,
+    .ledc_timer = LEDC_TIMER_0,
+    .ledc_channel = LEDC_CHANNEL_0,
+    .pixel_format = PIXFORMAT_JPEG,
+    .frame_size = FRAME_SIZE,
+    .jpeg_quality = JPEG_QUALITY,
+    .fb_count = psramFound() ? 2 : 1
+  };
+
+  esp_err_t err = esp_camera_init(&config);
+  if (err != ESP_OK) {
+    Serial.printf("Camera init failed: 0x%x\n", err);
+    ESP.restart();
+  }
+
+  sensor_t *s = esp_camera_sensor_get();
+  s->set_framesize(s, FRAME_SIZE);
+  pinMode(FLASH_LED_PIN, OUTPUT);
+}
+
+//============================== WiFi Setup ==============================
+void setup_wifi() {
+  WiFi.begin(SSID, PASSWORD);
+  Serial.print("\nConnecting to WiFi");
+  
+  unsigned long startTime = millis();
+  while (WiFi.status() != WL_CONNECTED && 
+        (millis() - startTime < 20000)) {
+    Serial.print('.');
+    delay(500);
+  }
+
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("\nConnection failed! Restarting...");
+    delay(1000);
+    ESP.restart();
+  }
+
+  Serial.printf("\nConnected! IP: %s\n", WiFi.localIP().toString().c_str());
+}
+
+//============================== Web Server Handlers ==============================
+void start_webserver() {
+  httpd_config_t config = HTTPD_DEFAULT_CONFIG();
+  
+  // Stream Server
+  httpd_uri_t stream_uri = {
+    .uri = "/",
+    .method = HTTP_GET,
+    .handler = stream_handler,
+    .user_ctx = NULL
+  };
+
+  if (httpd_start(&stream_server, &config) == ESP_OK) {
+    httpd_register_uri_handler(stream_server, &stream_uri);
+    Serial.printf("Stream server started on port %d\n", config.server_port);
+  }
+
+  // Capture Server
+  config.server_port += 1;
+  httpd_uri_t capture_uri = {
+    .uri = "/capture",
+    .method = HTTP_GET,
+    .handler = capture_handler,
+    .user_ctx = NULL
+  };
+
+  if (httpd_start(&camera_server, &config) == ESP_OK) {
+    httpd_register_uri_handler(camera_server, &capture_uri);
+    Serial.printf("Capture server started on port %d\n", config.server_port);
+  }
+}
+
+//============================== Photo Upload Function ==============================
+void send_photo_to_server() {
+  if(LED_Flash_ON) digitalWrite(FLASH_LED_PIN, HIGH);
+  
+  camera_fb_t *fb = esp_camera_fb_get();
+  if (!fb) {
+    Serial.println("Camera capture failed");
+    return;
+  }
+
+  if (client.connect(SERVER_NAME.c_str(), SERVER_PORT)) {
+    String head = "--dataMarker\r\nContent-Disposition: form-data; name=\"imageFile\"; filename=\"ESP32CAM.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n";
+    String tail = "\r\n--dataMarker--\r\n";
+    
+    client.println("POST " + SERVER_PATH + " HTTP/1.1");
+    client.println("Host: " + SERVER_NAME);
+    client.println("Content-Length: " + String(head.length() + fb->len + tail.length()));
+    client.println("Content-Type: multipart/form-data; boundary=dataMarker");
+    client.println();
+    client.print(head);
+
+    client.write(fb->buf, fb->len);
+    client.print(tail);
+    
+    Serial.println("Photo uploaded successfully");
+  } else {
+    Serial.println("Server connection failed");
+  }
+  
+  esp_camera_fb_return(fb);
+  if(LED_Flash_ON) digitalWrite(FLASH_LED_PIN, LOW);
+}
+
+//============================== Main Setup ==============================
+void setup() {
+  Serial.begin(115200);
+  setup_camera();
+  setup_wifi();
+  start_webserver();
+}
+
+//============================== Main Loop ==============================
+void loop() {
+  unsigned long currentMillis = millis();
+  if (currentMillis - previousMillis >= UPLOAD_INTERVAL) {
+    previousMillis = currentMillis;
+    send_photo_to_server();
+  }
+  delay(10);
+}
+
+//============================== HTTP Handlers Implementation ==============================
+esp_err_t capture_handler(httpd_req_t *req) {
+  camera_fb_t *fb = esp_camera_fb_get();
+  if (!fb) return ESP_FAIL;
+
+  httpd_resp_set_type(req, "image/jpeg");
+  httpd_resp_set_hdr(req, "Content-Disposition", "inline; filename=capture.jpg");
+  httpd_resp_set_hdr(req, "Access-Control-Allow-Origin", "*");
+
+  size_t out_len, out_width, out_height;
+  uint8_t *out_buf;
+  bool jpeg_converted = frame2jpg(fb, 80, &out_buf, &out_len);
+  esp_camera_fb_return(fb);
+
+  if (!jpeg_converted) return ESP_FAIL;
+
+  httpd_resp_send(req, (const char *)out_buf, out_len);
+  free(out_buf);
+  return ESP_OK;
+}
+
+esp_err_t stream_handler(httpd_req_t *req) {
+  camera_fb_t *fb = NULL;
+  esp_err_t res = ESP_OK;
+  char *part_buf[64];
+  
+  res = httpd_resp_set_type(req, "multipart/x-mixed-replace;boundary=123456789000000000000987654321");
+  if (res != ESP_OK) return res;
+
+  while (true) {
+    fb = esp_camera_fb_get();
+    if (!fb) {
+      Serial.println("Camera capture failed");
+      res = ESP_FAIL;
+      break;
+    }
+
+    if (fb->format != PIXFORMAT_JPEG) {
+      bool jpeg_converted = frame2jpg(fb, 80, &_jpg_buf, &_jpg_buf_len);
+      if (!jpeg_converted) {
+        res = ESP_FAIL;
+        break;
+      }
+    } else {
+      _jpg_buf = fb->buf;
+      _jpg_buf_len = fb->len;
+    }
+
+    size_t hlen = snprintf((char *)part_buf, 64, 
+                         "Content-Type: image/jpeg\r\nContent-Length: %u\r\n\r\n", 
+                         _jpg_buf_len);
+    
+    if (httpd_resp_send_chunk(req, (const char *)part_buf, hlen) != ESP_OK ||
+        httpd_resp_send_chunk(req, (const char *)_jpg_buf, _jpg_buf_len) != ESP_OK ||
+        httpd_resp_send_chunk(req, "\r\n--123456789000000000000987654321\r\n", 44) != ESP_OK) {
+      res = ESP_FAIL;
+      break;
+    }
+
+    esp_camera_fb_return(fb);
+    fb = NULL;
+    _jpg_buf = NULL;
+  }
+
+  if (fb) esp_camera_fb_return(fb);
+  if (_jpg_buf) free(_jpg_buf);
+  return res;
+}
