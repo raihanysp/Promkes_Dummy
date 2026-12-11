@@ -9,26 +9,38 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="admin-styles.css">
   
-  <!-- Tambahan CSS khusus agar logo baru tampil rapi -->
   <style>
-    .login-brand img {
-      width: 120px; /* Mengatur lebar gambar agar proporsional */
+    /* CSS Tambahan untuk Logo Baru */
+    .login-logo-top {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed #dfe6f0; /* Garis pemisah */
+    }
+    .login-logo-top img {
+      width: 100%;
+      max-width: 240px; /* Mengatur lebar maksimal logo */
       height: auto;
-      border-radius: 8px; /* Memberikan sudut melengkung agar estetik */
-      object-fit: cover;
+      border-radius: 6px;
     }
   </style>
 </head>
 <body class="login-body">
   <div class="login-card">
-    <div class="login-brand">
-      <!-- GANTI SRC MENJADI LOGO BARU -->
+    
+    <!-- LOGO BARU DITAMBAHKAN DI SINI -->
+    <div class="login-logo-top">
       <img src="assets/logo-radjak.jpeg" alt="Logo Radjak Hospital">
+    </div>
+
+    <div class="login-brand">
+      <img src="assets/logo-pkrs.jpg" alt="Logo PKRS">
       <div>
         <strong>PROMOSI KESEHATAN</strong>
         <small>RS dr. Abdul Radjak Cileungsi</small>
       </div>
     </div>
+    
     <span class="eyebrow">AREA ADMINISTRATOR</span>
     <h1>Masuk ke Dashboard</h1>
     <p class="login-sub">Kelola leaflet edukasi untuk Ruang Maternal & Ruang Rawat Inap Umum.</p>
@@ -43,7 +55,6 @@
         <input type="password" id="password" required placeholder="Masukkan password">
       </label>
       
-      <!-- Pesan Error -->
       <div class="login-error" id="loginError" hidden></div>
       
       <button type="submit" class="btn-primary">Masuk <span>→</span></button>
