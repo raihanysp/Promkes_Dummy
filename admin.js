@@ -1,9 +1,4 @@
 /* =========================================================
-   IMPORT VERCEL BLOB CLIENT (Menggunakan ESM CDN)
-   ========================================================= */
-import { upload } from 'https://esm.sh/@vercel/blob/client';
-
-/* =========================================================
    KONFIGURASI
    ========================================================= */
 const AUTH_FILE = 'admin.json';
@@ -226,7 +221,7 @@ if (document.getElementById('leafletTableBody')) {
     document.getElementById('thumbPreview').textContent = `Dipilih: ${file.name}`;
   });
 
-  // Submit Form (Client Upload)
+  // Submit Form (FETCH API - LEBIH STABIL)
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -243,23 +238,38 @@ if (document.getElementById('leafletTableBody')) {
       let pdfFileName = oldData ? oldData.file : '';
       let thumbUrl = oldData ? oldData.thumb : '';
 
-      // 1. Upload PDF LANGSUNG DARI BROWSER ke Vercel Blob
+      // 1. Upload PDF via FormData
       if (pendingPdfFile) {
-        const newBlob = await upload(pendingPdfFile.name, pendingPdfFile, {
-          access: 'public',
-          handleUploadUrl: '/api/upload', 
+        const pdfFormData = new FormData();
+        pdfFormData.append('file', pendingPdfFile);
+        
+        const res = await fetch('/api/upload', { 
+          method: 'POST', 
+          body: pdfFormData 
         });
-        pdfUrl = newBlob.url;
+        
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.error || 'Gagal upload PDF (Pastikan ukuran < 4.5 MB)');
+        }
+        const data = await res.json();
+        pdfUrl = data.url;
         pdfFileName = pendingPdfFile.name;
       }
 
-      // 2. Upload Thumbnail LANGSUNG DARI BROWSER
+      // 2. Upload Thumbnail via FormData
       if (pendingThumbFile) {
-        const newBlob = await upload(pendingThumbFile.name, pendingThumbFile, {
-          access: 'public',
-          handleUploadUrl: '/api/upload',
+        const thumbFormData = new FormData();
+        thumbFormData.append('file', pendingThumbFile);
+        
+        const res = await fetch('/api/upload', { 
+          method: 'POST', 
+          body: thumbFormData 
         });
-        thumbUrl = newBlob.url;
+        
+        if (!res.ok) throw new Error('Gagal upload gambar ke server');
+        const data = await res.json();
+        thumbUrl = data.url;
       }
 
       // 3. Simpan Data ke LocalStorage
@@ -288,7 +298,7 @@ if (document.getElementById('leafletTableBody')) {
       saveOverride(override);
       closeForm();
       loadAllLeaflets().then(renderTable);
-      alert('Upload Berhasil!\n\nData tersimpan di browser Anda. Jika ingin dilihat orang lain, Anda harus menambahkan data ini ke leaflets.json di GitHub.');
+      alert('Upload Berhasil!');
       
     } catch (err) {
       alert('Error: ' + err.message);
