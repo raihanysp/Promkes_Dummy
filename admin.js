@@ -5,6 +5,7 @@ let uploadVercelBlob = null;
 
 async function initVercelBlob() {
   try {
+    // Kita gunakan import dinamis di dalam fungsi async agar tidak error di top-level
     const blobModule = await import('https://esm.sh/@vercel/blob@latest/client');
     uploadVercelBlob = blobModule.upload;
     console.log("Vercel Blob berhasil dimuat.");
@@ -14,7 +15,7 @@ async function initVercelBlob() {
   }
 }
 
-// Jalankan inisialisasi
+// Jalankan fungsi inisialisasi
 initVercelBlob();
 
 /* =========================================================
