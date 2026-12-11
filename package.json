@@ -1,5 +1,7 @@
 {
+  "name": "radjak-pkrs",
+  "version": "1.0.0",
   "dependencies": {
-    "@vercel/blob": "^2.0.0"
+    "@vercel/blob": "^0.27.0"
   }
 }
