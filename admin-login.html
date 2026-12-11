@@ -10,57 +10,61 @@
   <link rel="stylesheet" href="admin-styles.css">
   
   <style>
-    /* CSS Tambahan untuk Logo Baru */
-    .login-logo-top {
+    /* CSS Tambahan untuk Logo di atas kotak login */
+    .login-logo-wrapper {
       text-align: center;
-      margin-bottom: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px dashed #dfe6f0; /* Garis pemisah */
+      margin-bottom: 24px; /* Jarak antara logo dan kotak form */
     }
-    .login-logo-top img {
-      width: 100%;
-      max-width: 240px; /* Mengatur lebar maksimal logo */
+    .login-logo-wrapper img {
+      width: 220px; /* Ukuran logo, bisa disesuaikan */
       height: auto;
-      border-radius: 6px;
+      border-radius: 8px; /* Ujung melengkung */
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); /* Efek bayangan agar menonjol */
     }
   </style>
 </head>
 <body class="login-body">
-  <div class="login-card">
+  
+  <!-- Bungkus konten agar logo dan form berada di tengah -->
+  <div class="login-container">
     
-    <!-- LOGO BARU DITAMBAHKAN DI SINI -->
-    <div class="login-logo-top">
+    <!-- LOGO BARU DI ATAS FORM -->
+    <div class="login-logo-wrapper">
       <img src="assets/logo-radjak.jpeg" alt="Logo Radjak Hospital">
     </div>
 
-    <div class="login-brand">
-      <img src="assets/logo-pkrs.jpg" alt="Logo PKRS">
-      <div>
-        <strong>PROMOSI KESEHATAN</strong>
-        <small>RS dr. Abdul Radjak Cileungsi</small>
+    <!-- KOTAK FORM LOGIN -->
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/logo-pkrs.jpg" alt="Logo PKRS">
+        <div>
+          <strong>PROMOSI KESEHATAN</strong>
+          <small>RS dr. Abdul Radjak Cileungsi</small>
+        </div>
       </div>
-    </div>
-    
-    <span class="eyebrow">AREA ADMINISTRATOR</span>
-    <h1>Masuk ke Dashboard</h1>
-    <p class="login-sub">Kelola leaflet edukasi untuk Ruang Maternal & Ruang Rawat Inap Umum.</p>
+      
+      <span class="eyebrow">AREA ADMINISTRATOR</span>
+      <h1>Masuk ke Dashboard</h1>
+      <p class="login-sub">Kelola leaflet edukasi untuk Ruang Maternal & Ruang Rawat Inap Umum.</p>
 
-    <form id="loginForm" autocomplete="off">
-      <label class="field">
-        <span>Username</span>
-        <input type="text" id="username" required placeholder="Masukkan username">
-      </label>
-      <label class="field">
-        <span>Password</span>
-        <input type="password" id="password" required placeholder="Masukkan password">
-      </label>
+      <form id="loginForm" autocomplete="off">
+        <label class="field">
+          <span>Username</span>
+          <input type="text" id="username" required placeholder="Masukkan username">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="password" required placeholder="Masukkan password">
+        </label>
+        
+        <div class="login-error" id="loginError" hidden></div>
+        
+        <button type="submit" class="btn-primary">Masuk <span>→</span></button>
+      </form>
       
-      <div class="login-error" id="loginError" hidden></div>
-      
-      <button type="submit" class="btn-primary">Masuk <span>→</span></button>
-    </form>
-    
-    <a class="back-link" href="index.html">← Kembali ke website</a>
+      <a class="back-link" href="index.html">← Kembali ke website</a>
+    </div>
+
   </div>
 
   <script src="admin.js"></script>
