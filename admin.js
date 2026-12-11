@@ -41,32 +41,106 @@ if (document.getElementById('loginForm')) {
   const form = document.getElementById('loginForm');
   const errEl = document.getElementById('loginError');
 
-  form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', async e => {
     e.preventDefault();
-    errEl.hidden = true;
-    const username = document.getElementById('username').value.trim();
-    const password = document.getElementById('password').value;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Memproses Upload...';
 
     try {
-      const res = await fetch(AUTH_FILE, { cache: 'no-store' });
-      if (!res.ok) throw new Error('File admin.json tidak ditemukan.');
-      const auth = await res.json();
-      const hash = await sha256(password);
-      if (username === auth.username && hash === auth.passwordHash) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify({
-          username, displayName: auth.displayName || username, loginAt: Date.now()
-        }));
-        window.location.replace('admin.html');
-      } else {
-        errEl.textContent = 'Username atau password salah.';
-        errEl.hidden = false;
+      if (!uploadVercelBlob) {
+        throw new Error('Sistem upload belum siap. Coba refresh halaman (F5).');
       }
+
+      const id = document.getElementById('editId').value;
+      const oldData = id ? allLeaflets.find(l=>l.id===id) : null;
+      let pdfUrl = oldData ? oldData.pdf : '';
+      let pdfFileName = oldData ? oldData.file : '';
+      let thumbUrl = oldData ? oldData.thumb : '';
+
+      // --- PROSES UPLOAD FILE KE VERCEL BLOB ---
+      if (pendingPdfFile) {
+        const newBlob = await uploadVercelBlob(pendingPdfFile.name, pendingPdfFile, {
+          access: 'public',
+          handleUploadUrl: '/api/upload',
+        });
+        pdfUrl = newBlob.url;
+        pdfFileName = pendingPdfFile.name;
+      }
+
+      if (pendingThumbFile) {
+        const newBlob = await uploadVercelBlob(pendingThumbFile.name, pendingThumbFile, {
+          access: 'public',
+          handleUploadUrl: '/api/upload',
+        });
+        thumbUrl = newBlob.url;
+      }
+
+      // =====================================================================
+      // TAMBAHKAN KODE SIMPAN KE GITHUB DI SINI (Tepat setelah upload selesai)
+      // =====================================================================
+      if (pdfUrl && !id) { // Hanya simpan ke GitHub jika ini data baru (bukan edit)
+        try {
+          const saveRes = await fetch('/api/save-data', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              title: document.getElementById('fTitle').value.trim(),
+              category: document.getElementById('fCategory').value.trim(),
+              description: document.getElementById('fDescription').value.trim(),
+              pages: document.getElementById('fPages').value,
+              pdfUrl: pdfUrl,
+              thumbUrl: thumbUrl
+            })
+          });
+          
+          if (!saveRes.ok) {
+            console.warn('Gagal update JSON ke GitHub. Pastikan token sudah benar.');
+          } else {
+            console.log('Data berhasil dikirim ke GitHub!');
+          }
+        } catch (e) {
+          console.error('Error save JSON:', e);
+        }
+      }
+      // =====================================================================
+
+      // --- SIMPAN KE LOCALSTORAGE (Untuk tampilan instan di browser admin) ---
+      const entry = {
+        id: id || 'ov-' + Date.now(),
+        title: document.getElementById('fTitle').value.trim(),
+        category: document.getElementById('fCategory').value.trim(),
+        description: document.getElementById('fDescription').value.trim(),
+        room: document.getElementById('fRoom').value,
+        pages: Number(document.getElementById('fPages').value) || 1,
+        file: pdfFileName,
+        pdf: pdfUrl,
+        thumb: thumbUrl,
+        _source: 'override'
+      };
+
+      const override = loadOverride();
+      if (id) {
+        const idx = override.findIndex(x => x.id === id);
+        if (idx >= 0) override[idx] = entry;
+        else override.push(entry);
+      } else {
+        override.push(entry);
+      }
+      saveOverride(override);
+      closeForm();
+      loadAllLeaflets().then(renderTable);
+      
+      alert('Upload Berhasil! Data sedang diproses ke sistem pusat (tunggu 1-2 menit untuk update di website publik).');
+      
     } catch (err) {
-      errEl.textContent = 'Gagal memuat konfigurasi admin: ' + err.message;
-      errEl.hidden = false;
+      alert('Error: ' + err.message);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
     }
   });
-}
 
 /* =========================================================
    ADMIN PAGE
