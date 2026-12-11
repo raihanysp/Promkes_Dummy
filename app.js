@@ -228,39 +228,32 @@ const roomIds = {
   general:  new Set(["01","02","03","04","06","07","08","09","10","11","12"])
 };
 
-// =========================================================
-// BAGIAN YANG DIPERBAIKI: AMBIL DATA DARI LEAFLETS.JSON
-// =========================================================
 async function loadAndRenderLeaflets() {
   try {
-    // 1. Ambil data dari API/File leaflets.json
     const response = await fetch('/leaflets.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('Gagal mengambil data leaflet');
     const dataJson = await response.json();
 
-    // 2. Ambil data dari Upload Admin (localStorage) jika ada
     let overrideLeaflets = [];
     try {
       const ov = JSON.parse(localStorage.getItem('pkrs_leaflets_override') || '[]');
       overrideLeaflets = ov.filter(x => !x._deleted && x._source === 'override');
     } catch(e) {}
 
-    // 3. Gabungkan data JSON utama dengan data dari Admin
     let allMerged = [...dataJson, ...overrideLeaflets];
 
-    // 4. Filter berdasarkan ruang (maternal / general)
+    // FILTER YANG LEBIH CERDAS
     leaflets = allMerged.filter((x, index) => {
       if (!roomId) return true;
       
-      // Jika data dari admin (punya properti room)
+      // 1. Jika data baru dari Admin (punya properti 'room' spesifik)
       if (x.room) return x.room === roomId; 
       
-      // Jika data bawaan dari JSON, cek berdasarkan kode urutan array
+      // 2. Jika data lama bawaan JSON (tidak punya 'room'), cek dari urutan angka
       const code = String(index + 1).padStart(2, "0");
       return roomIds[roomId] && roomIds[roomId].has(code);
     });
 
-    // 5. Render ke layar
     makeFilters();
     render();
 
@@ -270,5 +263,4 @@ async function loadAndRenderLeaflets() {
   }
 }
 
-// Jalankan fungsi
 loadAndRenderLeaflets();
