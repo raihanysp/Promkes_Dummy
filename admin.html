@@ -8,9 +8,6 @@
   <link rel="stylesheet" href="assets/font/css2.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="admin-styles.css">
-  
-  <!-- PENTING: Script Vercel Blob Client harus di-load di <head> sebelum admin.js berjalan -->
-  <script src="https://unpkg.com/@vercel/blob@latest/client.js"></script>
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -31,7 +28,7 @@
       <div>
         <span class="eyebrow">MANAJEMEN KONTEN</span>
         <h1>Kelola Leaflet Edukasi</h1>
-        <p>Tambah, edit, atau hapus leaflet. Perubahan tersimpan di browser (localStorage).</p>
+        <p>Tambah, edit, atau hapus leaflet. File akan diunggah ke Vercel Blob.</p>
       </div>
       <button class="btn-primary" id="openFormBtn">+ Tambah Leaflet</button>
     </div>
@@ -113,7 +110,7 @@
           </div>
 
           <div class="form-info">
-            <strong>Notes :</strong> File akan diunggah secara aman ke penyimpanan cloud (Vercel Blob). Pastikan file PDF dan gambar sudah benar sebelum menyimpan.
+            <strong>Notes :</strong> File akan diunggah secara aman dan langsung ke cloud (Vercel Blob). Tidak ada batasan ukuran file (asalkan koneksi stabil).
           </div>
 
           <div class="form-actions">
@@ -125,7 +122,7 @@
     </div>
   </main>
 
-  <!-- Script admin.js dipanggil paling akhir -->
-  <script src="admin.js"></script>
+  <!-- PENTING: Gunakan type="module" -->
+  <script type="module" src="admin.js"></script>
 </body>
 </html>
