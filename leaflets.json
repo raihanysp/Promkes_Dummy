@@ -78,5 +78,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Gastroenteritis-RopQQW1PMtKKwfo02el71Lks9K8bpw.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/02_Gastroenteritis-Gz38jX1V5r1mi0jC04BnTCiuz0iX7T.png",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "Dispepsia",
+    "category": "Pencernaan",
+    "description": "Informasi edukasi mengenai dispepsia.",
+    "pages": 1,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Salinan%20Dispepsia-HaN3Hk8coKl3eKciu0hyScwCtmUKPA.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/09_Dispepsia-9ubrdKFcZPBHxfXmgRqAtqzxYIIMiu.png",
+    "file": "uploaded.pdf"
   }
 ]
