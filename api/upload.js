@@ -9,18 +9,11 @@ export default async function handler(request, response) {
   }
 
   try {
-    // Pastikan token Blob tersedia di server
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
-      throw new Error('BLOB_READ_WRITE_TOKEN tidak ditemukan');
-    }
-
     const jsonResponse = await handleUpload({
       body: request.body,
       request,
 
       onBeforeGenerateToken: async (pathname) => {
-        console.log('Membuat token:', pathname);
-
         return {
           allowedContentTypes: [
             'application/pdf',
@@ -28,7 +21,8 @@ export default async function handler(request, response) {
             'image/png',
             'image/webp'
           ],
-          addRandomSuffix: true
+          addRandomSuffix: true,
+          maximumSizeInBytes: 50 * 1024 * 1024
         };
       },
 
@@ -40,10 +34,10 @@ export default async function handler(request, response) {
     return response.status(200).json(jsonResponse);
 
   } catch (error) {
-    console.error('BLOB ERROR:', error);
+    console.error('VERCEL BLOB ERROR:', error);
 
     return response.status(400).json({
-      error: error.message
+      error: error.message || 'Gagal memproses upload'
     });
   }
 }
