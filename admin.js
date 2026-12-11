@@ -303,6 +303,8 @@
 // }
 
 
+
+
 /* =========================================================
    KONFIGURASI
    ========================================================= */
@@ -511,7 +513,7 @@ if (document.getElementById('leafletTableBody')) {
   document.getElementById('cancelFormBtn').addEventListener('click', closeForm);
   modal.addEventListener('click', e => { if (e.target.dataset.close === 'true') closeForm(); });
 
-  // Simpan File Objek (bukan Base64 lagi)
+  // Simpan File Objek
   document.getElementById('fPdf').addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) { pendingPdfFile = null; return; }
@@ -526,7 +528,7 @@ if (document.getElementById('leafletTableBody')) {
     document.getElementById('thumbPreview').textContent = `Dipilih: ${file.name}`;
   });
 
-  // Submit Form (Upload ke Vercel Blob)
+  // Submit Form (Client Upload)
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -543,25 +545,28 @@ if (document.getElementById('leafletTableBody')) {
       let pdfFileName = oldData ? oldData.file : '';
       let thumbUrl = oldData ? oldData.thumb : '';
 
-      // 1. Upload PDF Baru (jika ada)
+      // Pastikan library vercelBlob sudah dimuat dari CDN di admin.html
+      if (typeof vercelBlob === 'undefined') {
+        throw new Error('Library Vercel Blob Client belum dimuat di admin.html');
+      }
+
+      // 1. Upload PDF LANGSUNG DARI BROWSER ke Vercel Blob
       if (pendingPdfFile) {
-        const pdfFormData = new FormData();
-        pdfFormData.append('file', pendingPdfFile);
-        const res = await fetch('/api/upload', { method: 'POST', body: pdfFormData });
-        if (!res.ok) throw new Error('Gagal upload PDF ke server');
-        const data = await res.json();
-        pdfUrl = data.url;
+        const newBlob = await vercelBlob.upload(pendingPdfFile.name, pendingPdfFile, {
+          access: 'public',
+          handleUploadUrl: '/api/upload', 
+        });
+        pdfUrl = newBlob.url;
         pdfFileName = pendingPdfFile.name;
       }
 
-      // 2. Upload Thumbnail Baru (jika ada)
+      // 2. Upload Thumbnail LANGSUNG DARI BROWSER
       if (pendingThumbFile) {
-        const thumbFormData = new FormData();
-        thumbFormData.append('file', pendingThumbFile);
-        const res = await fetch('/api/upload', { method: 'POST', body: thumbFormData });
-        if (!res.ok) throw new Error('Gagal upload gambar ke server');
-        const data = await res.json();
-        thumbUrl = data.url;
+        const newBlob = await vercelBlob.upload(pendingThumbFile.name, pendingThumbFile, {
+          access: 'public',
+          handleUploadUrl: '/api/upload',
+        });
+        thumbUrl = newBlob.url;
       }
 
       // 3. Simpan Data ke LocalStorage
