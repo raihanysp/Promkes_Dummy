@@ -24,12 +24,12 @@ export default async function handler(req, res) {
     const currentContent = JSON.parse(Buffer.from(fileData.content, 'base64').toString('utf-8'));
     const currentSha = fileData.sha;
 
-    // 2. Buat entri baru yang bersih
     const newEntry = {
       title: title || "Tanpa Judul",
       category: category || "Umum",
       description: description || "-",
       pages: Number(pages) || 1,
+      room: req.body.room, // <-- TAMBAHKAN INI
       pdf: pdfUrl, 
       thumb: thumbUrl || "assets/logo-pkrs.jpg", 
       file: "uploaded.pdf"
