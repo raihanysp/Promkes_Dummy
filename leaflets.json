@@ -18,5 +18,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Salinan%20Cara%20Penggunaan%20Obat%20Inhaler-hi2YbkGoRNHBBrc5P1OvhHDSAnoG89.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/08_Cara_Penggunaan_Obat_Inhaler-NUBwfEoJNLNKTIhmNncsDxClPzbCyw.png",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "Tuberculosis (TB)",
+    "category": "Infeksi",
+    "description": "Materi edukasi mengenai tuberkulosis.",
+    "pages": 1,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Tuberculosis-0WCaVyy1VYL3uRo0Z14FC0YQxezXkL.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/10_TBC_Tuberkulosis-JIRRkzjaj4WiaWCKRIyXKr1dH5XsGL.webp",
+    "file": "uploaded.pdf"
   }
 ]
