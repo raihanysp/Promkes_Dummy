@@ -48,5 +48,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Pentingnya%20Cuci%20Tangan-9Lm5Mbel3DzQjdXttZOpWcFaG3UjNw.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/07_Pentingnya_Cuci_Tangan-JTMtCjV4BXe2np3eKSNMc5AvKrm1DV.png",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "Hipertensi",
+    "category": "Penyakit Tidak Menular",
+    "description": "Informasi edukasi mengenai tekanan darah tinggi.",
+    "pages": 1,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Hipertensi-RfsVr8DbtL2CMBq2or6MbG8C9wjRqi.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/03_Hipertensi-2DGJeAqIcaX6reLOXHQudxvjz8EbPG.png",
+    "file": "uploaded.pdf"
   }
 ]
