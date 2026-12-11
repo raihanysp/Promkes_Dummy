@@ -58,5 +58,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Hipertensi-RfsVr8DbtL2CMBq2or6MbG8C9wjRqi.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/03_Hipertensi-2DGJeAqIcaX6reLOXHQudxvjz8EbPG.png",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "Manajemen Nyeri",
+    "category": "Perawatan",
+    "description": "Materi edukasi tentang manajemen nyeri di rumah sakit.",
+    "pages": 1,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Manajemen%20Nyeri%20Pada%20Pasien%20di%20Rumah%20Sakit-3jrWm6oZ7RDGYXJ4tki5mJJD5RLqDk.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/06_Manajemen_Nyeri_pada_Pasien_di_Rumah_Sakit-tXWxtq0erYMCra2l8NEiMzs6R89vKZ.png",
+    "file": "uploaded.pdf"
   }
 ]
