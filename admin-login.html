@@ -10,30 +10,42 @@
   <link rel="stylesheet" href="admin-styles.css">
   
   <style>
-    /* CSS untuk menyejajarkan dua logo */
+    /* CSS untuk menyejajarkan logo dan teks */
     .login-brand-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 16px;
       margin-bottom: 26px;
     }
     .logo-radjak {
-      width: 110px; /* Lebar logo Radjak */
+      width: 100px; /* Lebar logo Radjak */
       height: auto;
       border-radius: 6px;
     }
     .logo-divider {
       width: 1px;
-      height: 45px;
-      background-color: #dfe6f0; /* Garis pemisah abu-abu */
+      height: 40px;
+      background-color: #dfe6f0; /* Garis pemisah */
     }
-    .logo-pkrs {
-      width: 45px; /* Lebar logo PKRS */
-      height: auto;
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+    .brand-text-col strong {
+      font: 800 11px 'Manrope', sans-serif; /* Ukuran font disesuaikan agar muat */
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+    .brand-text-col small {
+      font-size: 9px;
+      color: #73829a;
+      letter-spacing: 0.1em;
     }
     
-    /* Menyesuaikan padding card agar logo di atas terlihat pas */
+    /* Menyesuaikan padding card */
     .login-card {
       padding-top: 30px !important;
     }
@@ -42,11 +54,22 @@
 <body class="login-body">
   <div class="login-card">
     
-    <!-- DUA LOGO BERDAMPINGAN -->
+    <!-- LOGO DAN TEKS BERDAMPINGAN -->
     <div class="login-brand-row">
+      <!-- Logo Radjak -->
       <img src="assets/logo-radjak.jpeg" alt="Logo Radjak" class="logo-radjak">
+      
+      <!-- Garis Pemisah -->
       <div class="logo-divider"></div>
-      <img src="assets/logo-pkrs.jpg" alt="Logo PKRS" class="logo-pkrs">
+
+      <!-- Logo PKRS + Teks -->
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/logo-pkrs.jpg" alt="Logo PKRS" style="width: 40px; height: auto;">
+        <div class="brand-text-col">
+          <strong>PROMOSI KESEHATAN</strong>
+          <small>RS dr. Abdul Radjak Cileungsi</small>
+        </div>
+      </div>
     </div>
 
     <span class="eyebrow">AREA ADMINISTRATOR</span>
@@ -63,7 +86,6 @@
         <input type="password" id="password" required placeholder="Masukkan password">
       </label>
       
-      <!-- Pesan Error -->
       <div class="login-error" id="loginError" hidden></div>
       
       <button type="submit" class="btn-primary">Masuk <span>→</span></button>
