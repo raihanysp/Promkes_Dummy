@@ -2,8 +2,6 @@
 import { handleUpload } from '@vercel/blob/client';
 
 export default async function handler(request, response) {
-  console.log('Upload API dipanggil:', request.method);
-
   if (request.method !== 'POST') {
     return response.status(405).json({
       error: 'Method not allowed'
@@ -11,17 +9,17 @@ export default async function handler(request, response) {
   }
 
   try {
-    console.log(
-      'Blob token tersedia:',
-      Boolean(process.env.BLOB_READ_WRITE_TOKEN)
-    );
+    // Pastikan token Blob tersedia di server
+    if (!process.env.BLOB_READ_WRITE_TOKEN) {
+      throw new Error('BLOB_READ_WRITE_TOKEN tidak ditemukan');
+    }
 
-    const result = await handleUpload({
+    const jsonResponse = await handleUpload({
       body: request.body,
       request,
 
       onBeforeGenerateToken: async (pathname) => {
-        console.log('Generate token untuk:', pathname);
+        console.log('Membuat token:', pathname);
 
         return {
           allowedContentTypes: [
@@ -35,16 +33,16 @@ export default async function handler(request, response) {
       },
 
       onUploadCompleted: async ({ blob }) => {
-        console.log('Upload selesai:', blob.url);
+        console.log('Upload berhasil:', blob.url);
       }
     });
 
-    return response.status(200).json(result);
+    return response.status(200).json(jsonResponse);
 
   } catch (error) {
-    console.error('UPLOAD ERROR:', error);
+    console.error('BLOB ERROR:', error);
 
-    return response.status(500).json({
+    return response.status(400).json({
       error: error.message
     });
   }
