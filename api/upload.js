@@ -42,6 +42,7 @@ export default async function handler(request, response) {
     });
     return response.status(200).json(jsonResponse);
   } catch (error) {
+    console.error(error);
     return response.status(400).json({ error: error.message });
   }
 }
