@@ -1,14 +1,21 @@
 /* =========================================================
-   IMPORT VERCEL BLOB (Menunggu library siap)
+   IMPORT VERCEL BLOB (Menggunakan IIFE Async)
    ========================================================= */
 let uploadVercelBlob = null;
-try {
-  const blobModule = await import('https://esm.sh/@vercel/blob@latest/client');
-  uploadVercelBlob = blobModule.upload;
-} catch (err) {
-  console.error("Gagal memuat library Vercel:", err);
-  alert("Gagal memuat sistem upload. Periksa koneksi internet Anda.");
+
+async function initVercelBlob() {
+  try {
+    const blobModule = await import('https://esm.sh/@vercel/blob@latest/client');
+    uploadVercelBlob = blobModule.upload;
+    console.log("Vercel Blob berhasil dimuat.");
+  } catch (err) {
+    console.error("Gagal memuat library Vercel:", err);
+    alert("Gagal memuat sistem upload. Periksa koneksi internet Anda.");
+  }
 }
+
+// Jalankan inisialisasi
+initVercelBlob();
 
 /* =========================================================
    KONFIGURASI
