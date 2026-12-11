@@ -27,11 +27,11 @@
 
 
 
+
 import { handleUpload } from '@vercel/blob/client';
 
 export default async function handler(request, response) {
   try {
-    // Vercel otomatis mem-parsing JSON jika bodyParser tidak dimatikan
     const body = await request.json();
     
     const jsonResponse = await handleUpload({
