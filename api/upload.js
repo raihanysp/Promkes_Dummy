@@ -9,7 +9,7 @@ export default async function handler(request, response) {
         // Tentukan tipe file yang diizinkan
         return {
           allowedContentTypes: ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'],
-          addRandomSuffix: true,
+          addRandomSuffix: true, 
         };
       },
       onUploadCompleted: async ({ blob }) => {
