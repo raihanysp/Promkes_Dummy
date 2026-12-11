@@ -10,31 +10,38 @@
   <link rel="stylesheet" href="admin-styles.css">
   
   <style>
-    /* CSS Tambahan untuk Logo di atas kotak login */
-    .login-logo-wrapper {
+    /* CSS Tambahan agar logo terlihat elegan */
+    .login-header-logo {
       text-align: center;
-      margin-bottom: 24px; /* Jarak antara logo dan kotak form */
+      padding: 30px 30px 20px;
     }
-    .login-logo-wrapper img {
-      width: 220px; /* Ukuran logo, bisa disesuaikan */
+    .login-header-logo img {
+      width: 180px; /* Ukuran pas, tidak terlalu besar/kecil */
       height: auto;
-      border-radius: 8px; /* Ujung melengkung */
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25); /* Efek bayangan agar menonjol */
+      border-radius: 6px;
+      /* Kita beri sedikit bayangan halus pada logonya saja */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    }
+    /* Penyesuaian padding kartu login agar tidak terlalu renggang */
+    .login-card {
+      padding-top: 0 !important; 
+    }
+    .login-content {
+      padding: 0 34px 38px;
     }
   </style>
 </head>
 <body class="login-body">
   
-  <!-- Bungkus konten agar logo dan form berada di tengah -->
-  <div class="login-container">
+  <div class="login-card">
     
-    <!-- LOGO BARU DI ATAS FORM -->
-    <div class="login-logo-wrapper">
+    <!-- LOGO DITARUH DI DALAM KARTU PUTIH (BAGIAN ATAS) -->
+    <div class="login-header-logo">
       <img src="assets/logo-radjak.jpeg" alt="Logo Radjak Hospital">
     </div>
 
-    <!-- KOTAK FORM LOGIN -->
-    <div class="login-card">
+    <!-- KONTEN FORM -->
+    <div class="login-content">
       <div class="login-brand">
         <img src="assets/logo-pkrs.jpg" alt="Logo PKRS">
         <div>
