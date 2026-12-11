@@ -1,15 +1,5 @@
 [
   {
-    "title": "ASI",
-    "category": "Kesehatan Bayi",
-    "description": "Informasi rekomendasi WHO untuk pemberian makanan pada bayi.",
-    "pages": 2,
-    "room": "maternal",
-    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/ASI-GoO2n7TuczZ2QSsgWAQek6uElFb26X.pdf",
-    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Gambar%20ChatGPT%2011%20Des%202026%2C%2015.45.43-Tnqy4plkG0VHbS4ZvRcyxGFKpEKlRX.webp",
-    "file": "uploaded.pdf"
-  },
-  {
     "title": "Bayi Kuning & Bayi Prematur",
     "category": "Kesehatan Bayi",
     "description": "Mengenal penyebab, tanda, bahaya, serta pencegahan dan penanganan bayi kuning dan bayi prematur.",
