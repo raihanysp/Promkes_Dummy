@@ -169,9 +169,32 @@ function render(){
   grid.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>openPdf(btn.dataset.view)));
 }
 
-function openPdf(id){
-  const item = leaflets.find(x=>x.id===id);
-  if(!item) return;
+// function openPdf(id){
+//   const item = leaflets.find(x=>x.id===id);
+//   if(!item) return;
+//   modalTitle.textContent = item.title;
+//   pdfFrame.src = `${item.pdf}#view=FitH`;
+//   downloadLink.href = item.pdf;
+//   downloadLink.download = `${item.title}.pdf`;
+//   modal.classList.add('open');
+//   modal.setAttribute('aria-hidden','false');
+//   document.body.style.overflow='hidden';
+// }
+
+function openPdf(id) {
+  // Cari data berdasarkan id
+  const item = leaflets.find(x => String(x.id) === String(id));
+  if(!item) {
+    alert("Data leaflet tidak ditemukan.");
+    return;
+  }
+  
+  // Cek jika link PDF kosong
+  if (!item.pdf || item.pdf === 'null' || item.pdf.trim() === '') {
+    alert("Maaf, file PDF untuk leaflet ini tidak tersedia atau link-nya rusak.");
+    return;
+  }
+
   modalTitle.textContent = item.title;
   pdfFrame.src = `${item.pdf}#view=FitH`;
   downloadLink.href = item.pdf;
