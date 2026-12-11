@@ -1,7 +1,7 @@
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
 
-  const { title, category, description, pdfUrl, thumbUrl, pages } = req.body;
+  const { title, category, description, pdfUrl, thumbUrl, pages, room } = req.body;
   
   const GITHUB_TOKEN = process.env.GITHUB_TOKEN; 
   const REPO_OWNER = 'raihanysp'; 
@@ -13,7 +13,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    // 1. Ambil data leaflets.json saat ini
     const getRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`, {
       headers: { Authorization: `Bearer ${GITHUB_TOKEN}` }
     });
@@ -24,12 +23,13 @@ export default async function handler(req, res) {
     const currentContent = JSON.parse(Buffer.from(fileData.content, 'base64').toString('utf-8'));
     const currentSha = fileData.sha;
 
+    // 2. Buat entri baru yang bersih (TAMBAHKAN ROOM DI SINI)
     const newEntry = {
       title: title || "Tanpa Judul",
       category: category || "Umum",
       description: description || "-",
       pages: Number(pages) || 1,
-      room: req.body.room, // <-- TAMBAHKAN INI
+      room: room, // <--- INI YANG PALING PENTING
       pdf: pdfUrl, 
       thumb: thumbUrl || "assets/logo-pkrs.jpg", 
       file: "uploaded.pdf"
@@ -37,7 +37,6 @@ export default async function handler(req, res) {
 
     currentContent.push(newEntry);
 
-    // 3. Kirim update ke GitHub
     const putRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`, {
       method: 'PUT',
       headers: { 
