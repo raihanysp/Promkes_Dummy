@@ -303,7 +303,10 @@
 // }
 
 
-
+/* =========================================================
+   IMPORT VERCEL BLOB CLIENT (Menggunakan ESM CDN)
+   ========================================================= */
+import { upload } from 'https://esm.sh/@vercel/blob@latest/client';
 
 /* =========================================================
    KONFIGURASI
@@ -528,7 +531,7 @@ if (document.getElementById('leafletTableBody')) {
     document.getElementById('thumbPreview').textContent = `Dipilih: ${file.name}`;
   });
 
-  // Submit Form (Client Upload)
+  // Submit Form (Client Upload via esm.sh)
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -545,14 +548,9 @@ if (document.getElementById('leafletTableBody')) {
       let pdfFileName = oldData ? oldData.file : '';
       let thumbUrl = oldData ? oldData.thumb : '';
 
-      // Pastikan library vercelBlob sudah dimuat dari CDN di admin.html
-      if (typeof vercelBlob === 'undefined') {
-        throw new Error('Library Vercel Blob Client belum dimuat di admin.html');
-      }
-
       // 1. Upload PDF LANGSUNG DARI BROWSER ke Vercel Blob
       if (pendingPdfFile) {
-        const newBlob = await vercelBlob.upload(pendingPdfFile.name, pendingPdfFile, {
+        const newBlob = await upload(pendingPdfFile.name, pendingPdfFile, {
           access: 'public',
           handleUploadUrl: '/api/upload', 
         });
@@ -562,7 +560,7 @@ if (document.getElementById('leafletTableBody')) {
 
       // 2. Upload Thumbnail LANGSUNG DARI BROWSER
       if (pendingThumbFile) {
-        const newBlob = await vercelBlob.upload(pendingThumbFile.name, pendingThumbFile, {
+        const newBlob = await upload(pendingThumbFile.name, pendingThumbFile, {
           access: 'public',
           handleUploadUrl: '/api/upload',
         });
