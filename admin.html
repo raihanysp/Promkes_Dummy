@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="assets/font/css2.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="admin-styles.css">
+  
+  <!-- PENTING: Script Vercel Blob Client harus di-load di <head> sebelum admin.js berjalan -->
+  <script src="https://unpkg.com/@vercel/blob@latest/client.js"></script>
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -110,7 +113,7 @@
           </div>
 
           <div class="form-info">
-            <strong>Notes :</strong>Batas upload maksimal adalah <strong>10 MB</strong>
+            <strong>Notes :</strong> File akan diunggah secara aman ke penyimpanan cloud (Vercel Blob). Pastikan file PDF dan gambar sudah benar sebelum menyimpan.
           </div>
 
           <div class="form-actions">
@@ -122,7 +125,7 @@
     </div>
   </main>
 
+  <!-- Script admin.js dipanggil paling akhir -->
   <script src="admin.js"></script>
-  <script src="https://unpkg.com/@vercel/blob@latest/client.js"></script>
 </body>
 </html>
