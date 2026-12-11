@@ -1,34 +1,37 @@
-import { handleUpload } from '@vercel/blob/client';
+import { put } from '@vercel/blob';
+
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+};
 
 export default async function handler(request, response) {
-  const body = request.body;
+  if (request.method !== 'POST') {
+    return response.status(405).json({ error: 'Method not allowed' });
+  }
 
   try {
-    const jsonResponse = await handleUpload({
-      body,
-      request,
+    // Vercel Blob membutuhkan token yang sudah Anda buat tadi
+    const token = process.env.BLOB_READ_WRITE_TOKEN;
+    
+    // Dalam Vercel Edge/Serverless Functions murni, membaca file formData sedikit berbeda
+    const formData = await request.formData();
+    const file = formData.get('file');
 
-      onBeforeGenerateToken: async (pathname) => ({
-        allowedContentTypes: [
-          'application/pdf',
-          'image/jpeg',
-          'image/png',
-          'image/webp'
-        ],
-        addRandomSuffix: true
-      }),
+    if (!file) {
+      return response.status(400).json({ error: 'File tidak ditemukan' });
+    }
 
-      onUploadCompleted: async ({ blob }) => {
-        console.log('Upload selesai:', blob.url);
-      }
+    const blob = await put(file.name, file, {
+      access: 'public',
+      token: token,
+      addRandomSuffix: true,
     });
 
-    return response.status(200).json(jsonResponse);
-
+    return response.status(200).json({ url: blob.url });
   } catch (error) {
-    console.error('BLOB ERROR:', error);
-    return response.status(400).json({
-      error: error.message
-    });
+    console.error(error);
+    return response.status(500).json({ error: 'Gagal mengunggah file' });
   }
 }
