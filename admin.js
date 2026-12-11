@@ -286,6 +286,7 @@ if (document.getElementById('leafletTableBody')) {
               category: document.getElementById('fCategory').value.trim(),
               description: document.getElementById('fDescription').value.trim(),
               pages: document.getElementById('fPages').value,
+              room: document.getElementById('fRoom').value, // <--- TAMBAHKAN INI
               pdfUrl: pdfUrl,
               thumbUrl: thumbUrl
             })
