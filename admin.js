@@ -4,7 +4,7 @@
 const AUTH_FILE = 'admin.json';
 const SESSION_KEY = 'pkrs_admin_session';
 const LEAFLET_OVERRIDE_KEY = 'pkrs_leaflets_override';
-const SESSION_TIMEOUT_MS = 60 * 60 * 1000; // 1 jam
+const SESSION_TIMEOUT_MS = 60 * 60 * 1000;
 
 /* =========================================================
    UTIL
@@ -32,13 +32,10 @@ if (document.getElementById('loginForm')) {
       const res = await fetch(AUTH_FILE, { cache: 'no-store' });
       if (!res.ok) throw new Error('File admin.json tidak ditemukan.');
       const auth = await res.json();
-
       const hash = await sha256(password);
       if (username === auth.username && hash === auth.passwordHash) {
         localStorage.setItem(SESSION_KEY, JSON.stringify({
-          username,
-          displayName: auth.displayName || username,
-          loginAt: Date.now()
+          username, displayName: auth.displayName || username, loginAt: Date.now()
         }));
         window.location.replace('admin.html');
       } else {
@@ -56,16 +53,11 @@ if (document.getElementById('loginForm')) {
    ADMIN PAGE
    ========================================================= */
 if (document.getElementById('leafletTableBody')) {
-
-  // --- Cek sesi ---
   const session = (() => {
-    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
-    catch { return null; }
+    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
   })();
 
-  const isAdminPage = window.location.pathname.includes('admin.html');
-  
-  if (isAdminPage) {
+  if (window.location.pathname.includes('admin.html')) {
     if (!session || (Date.now() - session.loginAt > SESSION_TIMEOUT_MS)) {
       localStorage.removeItem(SESSION_KEY);
       window.location.replace('/admin-login.html');
@@ -81,13 +73,11 @@ if (document.getElementById('leafletTableBody')) {
     }
   });
 
-  // --- State ---
   let allLeaflets = [];
   let currentRoom = 'maternal';
-
   const ROOM_MAP = {
     maternal: new Set(["05","13","14","15","16","17","18","19","20"]),
-    general:  new Set(["01","02","03","04","06","07","08","09","10","11","12"])
+    general: new Set(["01","02","03","04","06","07","08","09","10","11","12"])
   };
 
   function getRoomOf(leaflet) {
@@ -99,66 +89,48 @@ if (document.getElementById('leafletTableBody')) {
   }
 
   function loadOverride() {
-    try { return JSON.parse(localStorage.getItem(LEAFLET_OVERRIDE_KEY) || '[]'); }
-    catch { return []; }
+    try { return JSON.parse(localStorage.getItem(LEAFLET_OVERRIDE_KEY) || '[]'); } catch { return []; }
   }
-  function saveOverride(list) {
-    localStorage.setItem(LEAFLET_OVERRIDE_KEY, JSON.stringify(list));
-  }
+  function saveOverride(list) { localStorage.setItem(LEAFLET_OVERRIDE_KEY, JSON.stringify(list)); }
 
   async function loadAllLeaflets() {
     try {
       const res = await fetch('/leaflets.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('Gagal mengambil data leaflets.json');
-      
       const base = await res.json();
-      base.forEach((x, i) => {
-        x.id = 'base-' + i;
-        x.code = String(i + 1).padStart(2, '0');
-        x._source = 'base';
-      });
+      base.forEach((x, i) => { x.id = 'base-' + i; x.code = String(i + 1).padStart(2, '0'); x._source = 'base'; });
       const override = loadOverride().map(x => ({ ...x, _source: 'override' }));
       allLeaflets = [...base, ...override];
-      
     } catch (error) {
       console.error(error);
       const tbody = document.getElementById('leafletTableBody');
-      if(tbody) {
-        tbody.innerHTML = `<tr class="empty-row"><td colspan="5" style="color:red; padding: 30px; text-align:center;">Gagal memuat data: ${error.message}<br><br>Pastikan file <b>leaflets.json</b> sudah di-upload ke Vercel dan tidak ada masalah jaringan.</td></tr>`;
-      }
+      if(tbody) tbody.innerHTML = `<tr class="empty-row"><td colspan="5" style="color:red; padding:30px; text-align:center;">Gagal memuat data: ${error.message}</td></tr>`;
     }
   }
 
-  // --- Render tabel ---
   function renderTable() {
     const tbody = document.getElementById('leafletTableBody');
     const rows = allLeaflets.filter(x => getRoomOf(x) === currentRoom);
-
     if (!rows.length) {
-      tbody.innerHTML = `<tr class="empty-row"><td colspan="5">Belum ada leaflet di ruang ini. Klik "+ Tambah Leaflet".</td></tr>`;
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="5">Belum ada leaflet di ruang ini.</td></tr>`;
       return;
     }
-
     tbody.innerHTML = rows.map(x => `
       <tr>
         <td><img class="thumb-cell" src="${escapeHtml(x.thumb || '')}" alt="" onerror="this.style.opacity=.2"></td>
         <td><strong>${escapeHtml(x.title)}</strong><br><small style="color:#9aa5b4">${escapeHtml(x.file || '-')}</small></td>
         <td><span class="badge">${escapeHtml(x.category)}</span></td>
         <td>${x.pages || 1}</td>
-        <td>
-          <div class="row-actions">
-            <button class="icon-btn" data-edit="${escapeHtml(x.id)}" title="Edit">✎</button>
-            <button class="icon-btn danger" data-del="${escapeHtml(x.id)}" title="Hapus">🗑</button>
-          </div>
-        </td>
+        <td><div class="row-actions">
+          <button class="icon-btn" data-edit="${escapeHtml(x.id)}">✎</button>
+          <button class="icon-btn danger" data-del="${escapeHtml(x.id)}">🗑</button>
+        </div></td>
       </tr>
     `).join('');
-
     tbody.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openForm(b.dataset.edit)));
     tbody.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => deleteLeaflet(b.dataset.del)));
   }
 
-  // --- Tab ruang ---
   document.querySelectorAll('.room-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.room-tab').forEach(t => t.classList.remove('active'));
@@ -168,7 +140,6 @@ if (document.getElementById('leafletTableBody')) {
     });
   });
 
-  // --- Form modal ---
   const modal = document.getElementById('formModal');
   const form = document.getElementById('leafletForm');
   let pendingPdfFile = null;
@@ -183,7 +154,6 @@ if (document.getElementById('leafletTableBody')) {
     document.getElementById('formTitle').textContent = id ? 'Edit Leaflet' : 'Tambah Leaflet Baru';
     document.getElementById('editId').value = id || '';
     document.getElementById('fRoom').value = currentRoom;
-
     if (id) {
       const x = allLeaflets.find(l => l.id === id);
       if (x) {
@@ -192,7 +162,6 @@ if (document.getElementById('leafletTableBody')) {
         document.getElementById('fDescription').value = x.description;
         document.getElementById('fRoom').value = getRoomOf(x);
         document.getElementById('fPages').value = x.pages || 1;
-        
         if (x.file) document.getElementById('pdfPreview').textContent = `File lama: ${x.file}`;
         if (x.thumb) document.getElementById('thumbPreview').textContent = `Gambar lama siap digunakan`;
       }
@@ -206,7 +175,6 @@ if (document.getElementById('leafletTableBody')) {
   document.getElementById('cancelFormBtn').addEventListener('click', closeForm);
   modal.addEventListener('click', e => { if (e.target.dataset.close === 'true') closeForm(); });
 
-  // Simpan File Objek
   document.getElementById('fPdf').addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) { pendingPdfFile = null; return; }
@@ -221,58 +189,41 @@ if (document.getElementById('leafletTableBody')) {
     document.getElementById('thumbPreview').textContent = `Dipilih: ${file.name}`;
   });
 
-  // Submit Form (FETCH API - LEBIH STABIL)
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalBtnText = submitBtn.textContent;
-    
     submitBtn.disabled = true;
     submitBtn.textContent = 'Memproses Upload...';
 
     try {
       const id = document.getElementById('editId').value;
       const oldData = id ? allLeaflets.find(l=>l.id===id) : null;
-
       let pdfUrl = oldData ? oldData.pdf : '';
       let pdfFileName = oldData ? oldData.file : '';
       let thumbUrl = oldData ? oldData.thumb : '';
 
-      // 1. Upload PDF via FormData
+      if (typeof vercelBlob === 'undefined') {
+        throw new Error('Library Vercel Blob gagal dimuat. Coba refresh halaman.');
+      }
+
       if (pendingPdfFile) {
-        const pdfFormData = new FormData();
-        pdfFormData.append('file', pendingPdfFile);
-        
-        const res = await fetch('/api/upload', { 
-          method: 'POST', 
-          body: pdfFormData 
+        const newBlob = await vercelBlob.upload(pendingPdfFile.name, pendingPdfFile, {
+          access: 'public',
+          handleUploadUrl: '/api/upload',
         });
-        
-        if (!res.ok) {
-          const errData = await res.json();
-          throw new Error(errData.error || 'Gagal upload PDF (Pastikan ukuran < 4.5 MB)');
-        }
-        const data = await res.json();
-        pdfUrl = data.url;
+        pdfUrl = newBlob.url;
         pdfFileName = pendingPdfFile.name;
       }
 
-      // 2. Upload Thumbnail via FormData
       if (pendingThumbFile) {
-        const thumbFormData = new FormData();
-        thumbFormData.append('file', pendingThumbFile);
-        
-        const res = await fetch('/api/upload', { 
-          method: 'POST', 
-          body: thumbFormData 
+        const newBlob = await vercelBlob.upload(pendingThumbFile.name, pendingThumbFile, {
+          access: 'public',
+          handleUploadUrl: '/api/upload',
         });
-        
-        if (!res.ok) throw new Error('Gagal upload gambar ke server');
-        const data = await res.json();
-        thumbUrl = data.url;
+        thumbUrl = newBlob.url;
       }
 
-      // 3. Simpan Data ke LocalStorage
       const entry = {
         id: id || 'ov-' + Date.now(),
         title: document.getElementById('fTitle').value.trim(),
@@ -294,12 +245,10 @@ if (document.getElementById('leafletTableBody')) {
       } else {
         override.push(entry);
       }
-      
       saveOverride(override);
       closeForm();
       loadAllLeaflets().then(renderTable);
       alert('Upload Berhasil!');
-      
     } catch (err) {
       alert('Error: ' + err.message);
     } finally {
@@ -308,21 +257,14 @@ if (document.getElementById('leafletTableBody')) {
     }
   });
 
-  // Hapus Leaflet
   function deleteLeaflet(id) {
     if (!confirm('Hapus leaflet ini?')) return;
     const override = loadOverride();
     const idx = override.findIndex(x => x.id === id);
-    if (idx >= 0) {
-      override.splice(idx, 1);
-      saveOverride(override);
-    } else {
-      override.push({ id, _deleted: true });
-      saveOverride(override);
-    }
+    if (idx >= 0) { override.splice(idx, 1); saveOverride(override); }
+    else { override.push({ id, _deleted: true }); saveOverride(override); }
     loadAllLeaflets().then(renderTable);
   }
 
-  // Init
   loadAllLeaflets().then(renderTable);
 }
