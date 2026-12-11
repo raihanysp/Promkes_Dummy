@@ -1,10 +1,22 @@
 /* =========================================================
+   IMPORT VERCEL BLOB (Menunggu library siap)
+   ========================================================= */
+let uploadVercelBlob = null;
+try {
+  const blobModule = await import('https://esm.sh/@vercel/blob@latest/client');
+  uploadVercelBlob = blobModule.upload;
+} catch (err) {
+  console.error("Gagal memuat library Vercel:", err);
+  alert("Gagal memuat sistem upload. Periksa koneksi internet Anda.");
+}
+
+/* =========================================================
    KONFIGURASI
    ========================================================= */
 const AUTH_FILE = 'admin.json';
 const SESSION_KEY = 'pkrs_admin_session';
 const LEAFLET_OVERRIDE_KEY = 'pkrs_leaflets_override';
-const SESSION_TIMEOUT_MS = 60 * 60 * 1000;
+const SESSION_TIMEOUT_MS = 60 * 60 * 1000; // 1 jam
 
 /* =========================================================
    UTIL
@@ -197,18 +209,18 @@ if (document.getElementById('leafletTableBody')) {
     submitBtn.textContent = 'Memproses Upload...';
 
     try {
+      if (!uploadVercelBlob) {
+        throw new Error('Sistem upload belum siap. Coba refresh halaman (F5).');
+      }
+
       const id = document.getElementById('editId').value;
       const oldData = id ? allLeaflets.find(l=>l.id===id) : null;
       let pdfUrl = oldData ? oldData.pdf : '';
       let pdfFileName = oldData ? oldData.file : '';
       let thumbUrl = oldData ? oldData.thumb : '';
 
-      if (typeof vercelBlob === 'undefined') {
-        throw new Error('Library Vercel Blob gagal dimuat. Coba refresh halaman.');
-      }
-
       if (pendingPdfFile) {
-        const newBlob = await vercelBlob.upload(pendingPdfFile.name, pendingPdfFile, {
+        const newBlob = await uploadVercelBlob(pendingPdfFile.name, pendingPdfFile, {
           access: 'public',
           handleUploadUrl: '/api/upload',
         });
@@ -217,7 +229,7 @@ if (document.getElementById('leafletTableBody')) {
       }
 
       if (pendingThumbFile) {
-        const newBlob = await vercelBlob.upload(pendingThumbFile.name, pendingThumbFile, {
+        const newBlob = await uploadVercelBlob(pendingThumbFile.name, pendingThumbFile, {
           access: 'public',
           handleUploadUrl: '/api/upload',
         });
