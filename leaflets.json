@@ -1,15 +1,5 @@
 [
   {
-    "title": "ISPA",
-    "category": "Umum",
-    "description": "Informasi edukasi mengenai infeksi saluran pernapasan akut.",
-    "pages": 2,
-    "room": "general",
-    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Ispa-AxI28PMyJf9J9pSaOVZboZHlMl3pbq.pdf",
-    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/04_ISPA-mbTAQCl5THXMjQWCj7vfN58ddBhf0l.png",
-    "file": "uploaded.pdf"
-  },
-  {
     "title": "Cara Penggunaan Obat Inhaler",
     "category": "Pernapasan",
     "description": "Panduan penggunaan inhaler sesuai materi leaflet.",
