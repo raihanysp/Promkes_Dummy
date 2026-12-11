@@ -68,5 +68,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Manajemen%20Nyeri%20Pada%20Pasien%20di%20Rumah%20Sakit-3jrWm6oZ7RDGYXJ4tki5mJJD5RLqDk.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/06_Manajemen_Nyeri_pada_Pasien_di_Rumah_Sakit-tXWxtq0erYMCra2l8NEiMzs6R89vKZ.png",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "Gastroenteritis",
+    "category": "Pencernaan",
+    "description": "Informasi edukasi mengenai gastroenteritis.",
+    "pages": 1,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Gastroenteritis-RopQQW1PMtKKwfo02el71Lks9K8bpw.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/02_Gastroenteritis-Gz38jX1V5r1mi0jC04BnTCiuz0iX7T.png",
+    "file": "uploaded.pdf"
   }
 ]
