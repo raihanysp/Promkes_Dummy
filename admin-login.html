@@ -10,68 +10,66 @@
   <link rel="stylesheet" href="admin-styles.css">
   
   <style>
-    /* CSS Tambahan agar logo terlihat elegan */
-    .login-header-logo {
-      text-align: center;
-      padding: 30px 30px 20px;
+    /* CSS untuk menyejajarkan dua logo */
+    .login-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 26px;
     }
-    .login-header-logo img {
-      width: 180px; /* Ukuran pas, tidak terlalu besar/kecil */
+    .logo-radjak {
+      width: 110px; /* Lebar logo Radjak */
       height: auto;
       border-radius: 6px;
-      /* Kita beri sedikit bayangan halus pada logonya saja */
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
     }
-    /* Penyesuaian padding kartu login agar tidak terlalu renggang */
+    .logo-divider {
+      width: 1px;
+      height: 45px;
+      background-color: #dfe6f0; /* Garis pemisah abu-abu */
+    }
+    .logo-pkrs {
+      width: 45px; /* Lebar logo PKRS */
+      height: auto;
+    }
+    
+    /* Menyesuaikan padding card agar logo di atas terlihat pas */
     .login-card {
-      padding-top: 0 !important; 
-    }
-    .login-content {
-      padding: 0 34px 38px;
+      padding-top: 30px !important;
     }
   </style>
 </head>
 <body class="login-body">
-  
   <div class="login-card">
     
-    <!-- LOGO DITARUH DI DALAM KARTU PUTIH (BAGIAN ATAS) -->
-    <div class="login-header-logo">
-      <img src="assets/logo-radjak.jpeg" alt="Logo Radjak Hospital">
+    <!-- DUA LOGO BERDAMPINGAN -->
+    <div class="login-brand-row">
+      <img src="assets/logo-radjak.jpeg" alt="Logo Radjak" class="logo-radjak">
+      <div class="logo-divider"></div>
+      <img src="assets/logo-pkrs.jpg" alt="Logo PKRS" class="logo-pkrs">
     </div>
 
-    <!-- KONTEN FORM -->
-    <div class="login-content">
-      <div class="login-brand">
-        <img src="assets/logo-pkrs.jpg" alt="Logo PKRS">
-        <div>
-          <strong>PROMOSI KESEHATAN</strong>
-          <small>RS dr. Abdul Radjak Cileungsi</small>
-        </div>
-      </div>
-      
-      <span class="eyebrow">AREA ADMINISTRATOR</span>
-      <h1>Masuk ke Dashboard</h1>
-      <p class="login-sub">Kelola leaflet edukasi untuk Ruang Maternal & Ruang Rawat Inap Umum.</p>
+    <span class="eyebrow">AREA ADMINISTRATOR</span>
+    <h1>Masuk ke Dashboard</h1>
+    <p class="login-sub">Kelola leaflet edukasi untuk Ruang Maternal & Ruang Rawat Inap Umum.</p>
 
-      <form id="loginForm" autocomplete="off">
-        <label class="field">
-          <span>Username</span>
-          <input type="text" id="username" required placeholder="Masukkan username">
-        </label>
-        <label class="field">
-          <span>Password</span>
-          <input type="password" id="password" required placeholder="Masukkan password">
-        </label>
-        
-        <div class="login-error" id="loginError" hidden></div>
-        
-        <button type="submit" class="btn-primary">Masuk <span>→</span></button>
-      </form>
+    <form id="loginForm" autocomplete="off">
+      <label class="field">
+        <span>Username</span>
+        <input type="text" id="username" required placeholder="Masukkan username">
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="password" required placeholder="Masukkan password">
+      </label>
       
-      <a class="back-link" href="index.html">← Kembali ke website</a>
-    </div>
-
+      <!-- Pesan Error -->
+      <div class="login-error" id="loginError" hidden></div>
+      
+      <button type="submit" class="btn-primary">Masuk <span>→</span></button>
+    </form>
+    
+    <a class="back-link" href="index.html">← Kembali ke website</a>
   </div>
 
   <script src="admin.js"></script>
