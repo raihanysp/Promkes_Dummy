@@ -303,7 +303,6 @@
 // }
 
 
-
 /* =========================================================
    KONFIGURASI
    ========================================================= */
@@ -512,7 +511,7 @@ if (document.getElementById('leafletTableBody')) {
   document.getElementById('cancelFormBtn').addEventListener('click', closeForm);
   modal.addEventListener('click', e => { if (e.target.dataset.close === 'true') closeForm(); });
 
-  // Simpan File Objek
+  // Simpan File Objek (bukan Base64 lagi)
   document.getElementById('fPdf').addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) { pendingPdfFile = null; return; }
@@ -527,7 +526,7 @@ if (document.getElementById('leafletTableBody')) {
     document.getElementById('thumbPreview').textContent = `Dipilih: ${file.name}`;
   });
 
-  // Submit Form (Client Upload via esm.sh)
+  // Submit Form (Upload ke Vercel Blob)
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -544,23 +543,25 @@ if (document.getElementById('leafletTableBody')) {
       let pdfFileName = oldData ? oldData.file : '';
       let thumbUrl = oldData ? oldData.thumb : '';
 
-      // 1. Upload PDF LANGSUNG DARI BROWSER ke Vercel Blob
+      // 1. Upload PDF Baru (jika ada)
       if (pendingPdfFile) {
-        const newBlob = await upload(pendingPdfFile.name, pendingPdfFile, {
-          access: 'public',
-          handleUploadUrl: '/api/upload', 
-        });
-        pdfUrl = newBlob.url;
+        const pdfFormData = new FormData();
+        pdfFormData.append('file', pendingPdfFile);
+        const res = await fetch('/api/upload', { method: 'POST', body: pdfFormData });
+        if (!res.ok) throw new Error('Gagal upload PDF ke server');
+        const data = await res.json();
+        pdfUrl = data.url;
         pdfFileName = pendingPdfFile.name;
       }
 
-      // 2. Upload Thumbnail LANGSUNG DARI BROWSER
+      // 2. Upload Thumbnail Baru (jika ada)
       if (pendingThumbFile) {
-        const newBlob = await upload(pendingThumbFile.name, pendingThumbFile, {
-          access: 'public',
-          handleUploadUrl: '/api/upload',
-        });
-        thumbUrl = newBlob.url;
+        const thumbFormData = new FormData();
+        thumbFormData.append('file', pendingThumbFile);
+        const res = await fetch('/api/upload', { method: 'POST', body: thumbFormData });
+        if (!res.ok) throw new Error('Gagal upload gambar ke server');
+        const data = await res.json();
+        thumbUrl = data.url;
       }
 
       // 3. Simpan Data ke LocalStorage
