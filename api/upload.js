@@ -26,10 +26,9 @@
 
 
 
-
 import { put } from '@vercel/blob';
 
-// Wajib ditambahkan agar Vercel bisa menerima file (FormData)
+// Wajib agar Vercel bisa membaca FormData
 export const config = {
   api: {
     bodyParser: false,
@@ -42,11 +41,10 @@ export default async function handler(request, response) {
   }
 
   try {
-    // 1. Ambil token dari Environment Variable Vercel
     const token = process.env.BLOB_READ_WRITE_TOKEN;
-    if (!token) throw new Error("Token BLOB_READ_WRITE_TOKEN belum disetting.");
+    if (!token) throw new Error("Token BLOB_READ_WRITE_TOKEN belum ada di Vercel.");
 
-    // 2. Baca file dari form data
+    // Ambil file dari FormData
     const form = await request.formData();
     const file = form.get('file');
 
@@ -54,18 +52,18 @@ export default async function handler(request, response) {
       return response.status(400).json({ error: 'File tidak ditemukan' });
     }
 
-    // 3. Upload file menggunakan put (Sesuai dokumentasi Vercel)
+    // Upload menggunakan put
     const blob = await put(file.name, file, {
       access: 'public',
       token: token,
-      addRandomSuffix: true,
+      addRandomSuffix: true, 
     });
 
-    // 4. Kembalikan URL file ke admin.js
+    // Kembalikan URL ke admin.js
     return response.status(200).json({ url: blob.url });
     
   } catch (error) {
-    console.error(error);
-    return response.status(500).json({ error: error.message || 'Gagal upload' });
+    console.error("Upload Error:", error);
+    return response.status(500).json({ error: error.message || 'Gagal mengunggah file' });
   }
 }
