@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "title": "Abortus",
+    "category": "Kesehatan Ibu",
+    "description": "Informasi edukasi mengenai abortus dan jenis-jenisnya.",
+    "pages": 2,
+    "room": "maternal",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Abortus%20dan%20Jenis-jenisnya-8mP7dPTGjV25IRmmtgHRnBX1EQwNQ0.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Gambar%20ChatGPT%2011%20Des%202026%2C%2015.43.35-OZCupU2xzyht7grg9kNYEwv7tEXcWD.webp",
+    "file": "uploaded.pdf"
+  }
+]
