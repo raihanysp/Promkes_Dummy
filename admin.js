@@ -333,8 +333,32 @@ if (document.getElementById('leafletTableBody')) {
   });
 
   // --- Hapus Leaflet ---
-  function deleteLeaflet(id) {
-    if (!confirm('Hapus leaflet ini?')) return;
+    // --- Hapus Leaflet ---
+  async function deleteLeaflet(id) {
+    if (!confirm('Hapus leaflet ini secara permanen?')) return;
+    
+    // Cari data leaflet yang akan dihapus
+    const leafletToDelete = allLeaflets.find(x => x.id === id);
+    if (!leafletToDelete) return;
+
+    // Jika data berasal dari JSON (bukan uploadan baru di localStorage), hapus di GitHub
+    if (leafletToDelete._source === 'base' || !id.startsWith('ov-')) {
+      try {
+        const delRes = await fetch('/api/delete-data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: leafletToDelete.title })
+        });
+        
+        if (!delRes.ok) {
+          alert('Gagal menghapus di server. Coba beberapa saat lagi.');
+        }
+      } catch (err) {
+        console.error("Error hapus GitHub:", err);
+      }
+    }
+
+    // Sembunyikan dari tampilan browser (localStorage)
     const override = loadOverride();
     const idx = override.findIndex(x => x.id === id);
     if (idx >= 0) { 
@@ -344,7 +368,10 @@ if (document.getElementById('leafletTableBody')) {
       override.push({ id, _deleted: true }); 
       saveOverride(override); 
     }
+    
+    // Muat ulang tabel
     loadAllLeaflets().then(renderTable);
+    alert('Leaflet berhasil dihapus. Tunggu 1-2 menit agar perubahan terlihat di website publik.');
   }
 
   // --- Init ---
