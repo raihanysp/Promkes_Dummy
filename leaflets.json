@@ -98,5 +98,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Cara%20Memakai%20Masker%20Yang%20Benar-FCgYW657XcVjzx13NTFlbNEoinskpv.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/11_Cara_Memakai_Masker_yang_Benar-Fu6E9EUStFqjJ7JBFvKyjuFpUGElJ7.webp",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "Infeksi Saluran Kemih (ISK)",
+    "category": "Infeksi",
+    "description": "Informasi edukasi mengenai infeksi saluran kemih.",
+    "pages": 2,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Leaflet%20ISK-MSMmCY25vnVCmj3eAHaKLHpITkcYpL.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/05_Infeksi_Saluran_Kemih_Sistitis-3Rl1P1sXxnCrcpn47ZZJYjlTt8QegM.png",
+    "file": "uploaded.pdf"
   }
 ]
