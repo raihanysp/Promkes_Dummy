@@ -108,5 +108,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Leaflet%20ISK-MSMmCY25vnVCmj3eAHaKLHpITkcYpL.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/05_Infeksi_Saluran_Kemih_Sistitis-3Rl1P1sXxnCrcpn47ZZJYjlTt8QegM.png",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "ASI",
+    "category": "Asi dan Menyusui",
+    "description": "Informasi rekomendasi WHO untuk pemberian makanan pada bayi.",
+    "pages": 2,
+    "room": "maternal",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/ASI-PDLv67OuCiMq9DSBNabKEZago0Xz5d.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Gambar%20ChatGPT%2011%20Des%202026%2C%2015.45.43-zBKURHQ5RNqDlcbejre6nrjZvSr51J.webp",
+    "file": "uploaded.pdf"
   }
 ]
