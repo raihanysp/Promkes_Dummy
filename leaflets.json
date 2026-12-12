@@ -68,5 +68,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Salinan%20Cara%20Penggunaan%20Obat%20Inhaler-ebn7pIeV5oiAlfXb3a2x9psiJMbW29.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/08_Cara_Penggunaan_Obat_Inhaler-UeNuXs3LqJp11VwtI0cwED48RnLoJQ.png",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "ISPA",
+    "category": "Pernapasan",
+    "description": "Informasi edukasi mengenai infeksi saluran pernapasan akut.",
+    "pages": 2,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Ispa-i0wpZVrVRn5dsv8PDTXhKSw3IictXm.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/04_ISPA-YgofdgaPG5rQpUE1mZS7LZDRJz46gd.png",
+    "file": "uploaded.pdf"
   }
 ]
