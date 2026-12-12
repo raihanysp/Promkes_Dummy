@@ -78,5 +78,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Ispa-i0wpZVrVRn5dsv8PDTXhKSw3IictXm.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/04_ISPA-YgofdgaPG5rQpUE1mZS7LZDRJz46gd.png",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "Tuberculosis (TB)",
+    "category": "Infeksi",
+    "description": "Materi edukasi mengenai tuberkulosis.",
+    "pages": 2,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Tuberculosis-53ThSuydHAS15eW7MZ0XV4JSttH0uT.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/10_TBC_Tuberkulosis-5xeKBkmNUdoIqDP1iBaAETCnuixB4V.webp",
+    "file": "uploaded.pdf"
   }
 ]
