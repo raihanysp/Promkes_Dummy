@@ -1,15 +1,5 @@
 [
   {
-    "title": "Infeksi Saluran Kemih (ISK)",
-    "category": "Infeksi",
-    "description": "Informasi edukasi mengenai infeksi saluran kemih.",
-    "pages": 1,
-    "room": "general",
-    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Leaflet%20ISK-9jQbQTTn2m8qrOMMREGHVbnCPP0E8i.pdf",
-    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/05_Infeksi_Saluran_Kemih_Sistitis-k6TFzqZORYMgAKWO5QWgoLvYd8iJQz.png",
-    "file": "uploaded.pdf"
-  },
-  {
     "title": "Etika Batuk dan Bersin",
     "category": "Pencegahan Infeksi",
     "description": "Edukasi etika batuk dan bersin untuk mencegah penularan.",
