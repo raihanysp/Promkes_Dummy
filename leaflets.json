@@ -188,5 +188,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Leaflet%20Perawatan%20Pasca%20Operasi%20Sesar-u1mVLZmfEC5jb7LlHdc1RLZ2EUMCfM.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Gambar%20ChatGPT%2011%20Des%202026%2C%2015.45.08-WNgi3jgtkuMOsMGaiZaEXCgMNgekC8.webp",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "Abortus",
+    "category": "Kehamilan dan Persalinan",
+    "description": "Informasi edukasi mengenai abortus dan jenis-jenisnya.",
+    "pages": 2,
+    "room": "maternal",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Abortus%20dan%20Jenis-jenisnya-l86anSwDtHs5raNoe28dMMAwOoFINV.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Gambar%20ChatGPT%2011%20Des%202026%2C%2015.43.35-hTZV4XsNanLRwSLMdHu1dxX6iVYell.webp",
+    "file": "uploaded.pdf"
   }
 ]
