@@ -88,5 +88,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Tuberculosis-53ThSuydHAS15eW7MZ0XV4JSttH0uT.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/10_TBC_Tuberkulosis-5xeKBkmNUdoIqDP1iBaAETCnuixB4V.webp",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "Cara Memakai Masker yang Benar",
+    "category": "Pencegahan Infeksi",
+    "description": "Panduan penggunaan masker yang benar.",
+    "pages": 2,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Cara%20Memakai%20Masker%20Yang%20Benar-FCgYW657XcVjzx13NTFlbNEoinskpv.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/11_Cara_Memakai_Masker_yang_Benar-Fu6E9EUStFqjJ7JBFvKyjuFpUGElJ7.webp",
+    "file": "uploaded.pdf"
   }
 ]
