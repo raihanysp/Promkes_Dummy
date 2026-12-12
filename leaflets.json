@@ -68,5 +68,15 @@
     "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Salinan%20Dispepsia-HaN3Hk8coKl3eKciu0hyScwCtmUKPA.pdf",
     "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/09_Dispepsia-9ubrdKFcZPBHxfXmgRqAtqzxYIIMiu.png",
     "file": "uploaded.pdf"
+  },
+  {
+    "title": "ISPA",
+    "category": "Pernapasan",
+    "description": "Informasi edukasi mengenai infeksi saluran pernapasan akut.",
+    "pages": 2,
+    "room": "general",
+    "pdf": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/Ispa-jewdfmsX1ur9ndi6V6uVRtN1asRwIa.pdf",
+    "thumb": "https://cr66t3om3wzgnvrv.public.blob.vercel-storage.com/04_ISPA-M7pJdr2QPwAZACxxGxyLmxNy65vdM8.png",
+    "file": "uploaded.pdf"
   }
 ]
